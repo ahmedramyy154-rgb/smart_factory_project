@@ -1,0 +1,26 @@
+is_planned,reason_name,duration_min
+Unplanned,Mechanical Breakdown,425854
+Planned,Product Changeover,269193
+Planned,Machine Warm-up/Setup,176617
+Planned,Lubrication/Cleaning,131692
+Unplanned,Sensor Fault,110618
+Unplanned,Conveyor Jam,110293
+Unplanned,Motor Overload,89248
+,,70981
+Planned,CIP Cleaning (flavor change),66082
+Unplanned,Waiting for Technician,65817
+Unplanned,Raw Material Shortage,58210
+Unplanned,Operator Absence/Delay,43768
+Unplanned,Quality Hold/Inspection,36546
+Unplanned,PLC/Software Fault,34922
+Unplanned,Label/Cap/Film Shortage,33847
+Unplanned,Material Quality Hold,32958
+Planned,Planned Maintenance,30063
+Unplanned,Compressed Air Loss,28072
+Unplanned,Operator Error,19861
+Unplanned,Break Overrun,16148
+Unplanned,Glass Breakage Cleanup,12733
+Unplanned,Chiller/Cooling Failure,9503
+Unplanned,CO2 Supply Issue,5071
+Unplanned,Power Outage,3325
+Unplanned,Seamer Tooling Wear,382

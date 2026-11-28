@@ -1,0 +1,19 @@
+product_id,product_name,sku,product_family,line_id,size_ml,pack_type,unit_cost,selling_price,rate_factor
+1,Water 500ml,SKU-L101,Small,L1,500,PET,0.12,0.25,1.0
+2,Water 1.5L,SKU-L102,Medium,L1,1500,PET,0.28,0.55,0.8
+3,Water 5L,SKU-L103,Large,L1,5000,PET,0.85,,0.5
+4,Water 330ml,SKU-L104,Small,L1,330,PET,0.09,0.2,1.1
+5,Orange Juice 1L,SKU-L205,Medium,L2,1000,PET,0.55,1.1,0.8
+6,Mango Juice 1L,SKU-L206,Medium,L2,1000,PET,0.62,1.25,0.8
+7,Apple Juice 250ml,SKU-L207,Small,L2,250,PET,0.3,0.65,1.2
+8,Guava Nectar 330ml,SKU-L208,Small,L2,330,PET,0.34,0.7,1.1
+9,Cola 330ml,SKU-L309,Small,L3,330,PET,0.18,0.4,1.1
+10,Cola 1.25L,SKU-L310,Medium,L3,1250,PET,0.38,0.8,0.8
+11,Lemon Soda 330ml,SKU-L311,Small,L3,330,PET,0.18,0.4,1.1
+12,Sparkling Water 500ml,SKU-L312,Small,L3,500,PET,0.15,0.32,1.0
+13,Energy Drink 250ml Can,SKU-L413,Small,L4,250,Can,0.4,1.0,1.0
+14,Cola Can 330ml,SKU-L414,Small,L4,330,Can,0.22,0.5,1.0
+15,Malt Drink Can 330ml,SKU-L415,Small,L4,330,Can,0.26,0.55,0.95
+16,Malt Drink 330ml Glass,SKU-L516,Small,L5,330,Glass,0.38,0.8,1.0
+17,Flavored Milk 250ml Glass,SKU-L517,Small,L5,250,Glass,0.35,0.75,1.1
+18,Cola Glass 250ml,SKU-L518,Small,L5,250,Glass,0.3,0.65,1.1

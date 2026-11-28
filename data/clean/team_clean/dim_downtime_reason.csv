@@ -1,0 +1,25 @@
+reason_id,reason_name,category,is_planned
+1,Mechanical Breakdown,Mechanical,False
+2,Conveyor Jam,Mechanical,False
+3,Motor Overload,Electrical,False
+4,Sensor Fault,Electrical,False
+5,Raw Material Shortage,Material Shortage,False
+6,Material Quality Hold,Material Shortage,False
+7,Product Changeover,Setup/Changeover,True
+8,Machine Warm-up/Setup,Setup/Changeover,True
+9,Planned Maintenance,Maintenance,True
+10,Lubrication/Cleaning,Maintenance,True
+11,Operator Absence/Delay,Operator Issue,False
+12,Operator Error,Operator Issue,False
+13,Power Outage,Utilities,False
+14,Compressed Air Loss,Utilities,False
+15,Chiller/Cooling Failure,Utilities,False
+16,CO2 Supply Issue,Utilities,False
+17,Seamer Tooling Wear,Mechanical,False
+18,CIP Cleaning (flavor change),Setup/Changeover,True
+19,Quality Hold/Inspection,Quality,False
+20,Label/Cap/Film Shortage,Material Shortage,False
+21,Glass Breakage Cleanup,Mechanical,False
+22,PLC/Software Fault,Electrical,False
+23,Waiting for Technician,Maintenance,False
+24,Break Overrun,Operator Issue,False

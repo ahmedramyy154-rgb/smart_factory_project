@@ -1,0 +1,18 @@
+supplier_id,supplier_code,supplier_name,country,material_type,lead_time_days
+1,ALX,AlexResin Co,Egypt,PET Resin,12
+2,NIL,NileMaterials,Egypt,PET Resin,11
+3,DLT,DeltaPlast,Egypt,PET Resin,9
+4,PCP,PlastiCap,Egypt,Closures,2
+5,CPM,CapMasr,Egypt,Closures,11
+6,LBP,LabelPro,Egypt,Labels & Film,6
+7,PKW,PackWell,Turkey,Labels & Film,11
+8,FPL,FreshPulp,Egypt,Juice Concentrate,9
+9,AGN,AgroNile,Egypt,Juice Concentrate,13
+10,TRB,TropicBase,Netherlands,Juice Concentrate,6
+11,SYT,SyrupTech,Germany,Beverage Syrup,14
+12,FLV,FlavorCo,UAE,Beverage Syrup,12
+13,CNC,CanCo,Saudi Arabia,Aluminum Cans,6
+14,ALM,AluMasr,Egypt,Aluminum Cans,8
+15,GLM,GlassMasr,Egypt,Glass Bottles,8
+16,CRW,CrystalWare,Egypt,Glass Bottles,11
+17,RO,Plant RO Unit,Internal,Treated Water,10

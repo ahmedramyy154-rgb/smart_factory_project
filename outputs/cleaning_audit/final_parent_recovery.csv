@@ -1,0 +1,4 @@
+defect_record_id,production_id,defect_id,quantity,disposition,cost_lost,quarantine_reason,candidate_parent,expected_total,current_total,required_quantity,original_production_id,original_quantity
+4673,1033.0,26.0,17.0,Rework,0.65,Unknown production reference,1033.0,17,0.0,17.0,9900203.0,
+72944,16105.0,11.0,10.0,Scrap,4.84,Unknown production reference,16105.0,31,21.0,10.0,9988369.0,1000.0
+109211,24117.0,20.0,29.0,Scrap,6.79,Unknown production reference,24117.0,209,180.0,29.0,9909970.0,

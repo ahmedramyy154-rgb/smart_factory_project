@@ -1,0 +1,2 @@
+reading_id,timestamp,machine_id,temperature_c,vibration_mm_s,pressure_bar,speed_pct,power_kw,corrected_temperature
+110194,2025-08-06 05:00:00,8,889.2,1.44,3.81,95.5,21.4,88.92

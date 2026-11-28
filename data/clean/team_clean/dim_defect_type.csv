@@ -1,0 +1,31 @@
+defect_id,defect_name,defect_category,is_reworkable
+1,Short Shot,Dimensional,False
+2,Flash,Surface,False
+3,Resin Contamination,Material,False
+4,Uneven Wall Thickness,Dimensional,False
+5,Neck Deformation,Dimensional,False
+6,Surface Scratch,Surface,False
+7,Underfill,Dimensional,True
+8,Overfill,Dimensional,True
+9,Leaking Bottle,Assembly,False
+10,Loose Cap,Assembly,True
+11,Cap Damage,Assembly,False
+12,Label Misalignment,Surface,True
+13,Wrinkled Label,Surface,True
+14,Carton Damage,Assembly,False
+15,Flat Product / Low CO2,Process,False
+16,Cap Torque Out-of-Spec,Assembly,True
+17,Hot-Fill Temp Deviation,Process,False
+18,Sediment/Cloudiness,Material,False
+19,Under-Pasteurization,Process,False
+20,Dented Can,Surface,False
+21,Seam Defect,Assembly,False
+22,Can Underfill,Dimensional,False
+23,Illegible Date Code,Surface,True
+24,Cracked/Chipped Glass,Material,False
+25,Crown Cap Leak,Assembly,False
+26,Dirty Bottle,Contamination,True
+27,Label Glue Smear,Surface,True
+28,Wrong Pack Count,Assembly,True
+29,Shrink Film Tear,Assembly,False
+30,Foreign Particle,Contamination,False

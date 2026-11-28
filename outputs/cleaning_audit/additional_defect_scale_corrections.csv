@@ -1,0 +1,4 @@
+defect_record_id,production_id,defect_id,quantity,disposition,cost_lost,corrected_quantity
+9915,2191.0,28,600.0,Scrap,2.28,6.0
+117629,25979.0,26,600.0,Scrap,0.72,6.0
+154092,34040.0,23,300.0,Scrap,0.9,3.0

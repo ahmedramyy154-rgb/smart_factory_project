@@ -1,0 +1,27 @@
+machine_id,machine_name,asset_tag,line_id,process_step,process_stage,machine_type,ideal_rate_per_hour,manufacturer,install_date,value_added_factor
+1,Injection Molder,L1-INJ-01,L1,1,Forming,Injection Molding,1000,Vendor A,2019-03-15,0.35
+2,Blow Molder,L1-BLO-02,L1,1,Forming,Blow Molding,900,Vendor B,2019-03-15,0.4
+3,Filler,L1-FIL-03,L1,2,Filling,Filling,800,Vendor C,2020-07-01,0.8
+4,Capper,L1-CAP-04,L1,2,Filling,Capping,850,Vendor C,2020-07-01,0.9
+5,Labeler & Packer,L1-LAB-05,L1,3,Packaging,Labeling/Packing,900,Vendor D,2021-01-20,1.0
+6,Juice Blow Molder,L2-BLO-06,L2,1,Forming,Blow Molding,700,Vendor B,2021-05-10,0.3
+7,Juice Rinser,L2-RIN-07,L2,2,Rinsing,Rinsing,650,Vendor E,2021-05-10,0.35
+8,Hot-Fill Filler,L2-HOT-08,L2,3,Filling,Hot Filling,600,Vendor F,2021-09-01,0.8
+9,Juice Capper,L2-CAP-09,L2,4,Filling,Capping,650,Vendor F,2021-09-01,0.88
+10,Cooling Tunnel,L2-TUN-10,L2,5,Cooling,Tunnel Cooling,640,Vendor G,2021-09-01,0.92
+11,Juice Labeler & Packer,L2-LAB-11,L2,6,Packaging,Labeling/Packing,660,Vendor D,2021-11-12,1.0
+12,CSD Blow Molder,L3-BLO-12,L3,1,Forming,Blow Molding,1200,Vendor B,2022-02-20,0.3
+13,CSD Rinser,L3-RIN-13,L3,2,Rinsing,Rinsing,1100,Vendor E,2022-02-20,0.35
+14,Carbonated Filler,L3-CAR-14,L3,3,Filling,Carbonated Filling,1000,Vendor F,2022-03-30,0.8
+15,CSD Capper,L3-CAP-15,L3,4,Filling,Capping,1050,Vendor C,2022-03-30,0.9
+16,CSD Labeler,L3-LAB-16,L3,5,Packaging,Labeling,1100,Vendor D,2022-04-15,0.97
+17,Shrink Packer,L3-SHR-17,L3,6,Packaging,Shrink Packing,1100,Vendor H,2022-04-15,1.0
+18,Depalletizer,L4-DEP-18,L4,1,Handling,Depalletizing,1800,Vendor H,2023-06-01,0.3
+19,Can Filler,L4-CAN-19,L4,2,Filling,Can Filling,1500,Vendor F,2023-06-01,0.8
+20,Can Seamer,L4-SEA-20,L4,3,Filling,Seaming,1500,Vendor I,2023-06-01,0.9
+21,Tunnel Warmer,L4-WAR-21,L4,4,Warming,Tunnel Warming,1600,Vendor G,2023-06-15,0.95
+22,Can Tray Packer,L4-TRA-22,L4,5,Packaging,Tray Packing,1700,Vendor H,2023-06-15,1.0
+23,Bottle Washer,L5-WAS-23,L5,1,Washing,Bottle Washing,600,Vendor J,2018-09-10,0.4
+24,Glass Filler,L5-GLA-24,L5,2,Filling,Glass Filling,520,Vendor C,2018-09-10,0.85
+25,Crown Capper,L5-CRO-25,L5,3,Filling,Crown Capping,560,Vendor C,2018-09-10,0.9
+26,Glass Labeler & Packer,L5-GLA-26,L5,4,Packaging,Labeling/Packing,580,Vendor D,2019-02-01,1.0

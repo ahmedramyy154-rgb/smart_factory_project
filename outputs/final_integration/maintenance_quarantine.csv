@@ -1,0 +1,1 @@
+work_order_id,machine_id,wo_type,priority,status,opened_at,closed_at,downtime_min,technician,labor_hours,parts_cost_usd,failure_mode,downtime_id

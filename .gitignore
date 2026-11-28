@@ -1,0 +1,32 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
+*.tmp
+
+
+
+*.zip
+notebooks/outputs/
+notebooks/team_clean/
+
+
+
+.DS_Store
+
+# Raw datasets
+data/raw/
+smart_factory_data_v2/
+.vscode/
+notebooks/outputs/
+notebooks/team_clean/

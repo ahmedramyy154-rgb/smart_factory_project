@@ -1,0 +1,37 @@
+table,rule,affected
+dim_date,Exact duplicate rows,0
+dim_defect_type,Exact duplicate rows,0
+dim_downtime_reason,Exact duplicate rows,0
+dim_line,Exact duplicate rows,0
+dim_machine,Exact duplicate rows,0
+dim_material_batch,Exact duplicate rows,2
+dim_operator,Exact duplicate rows,2
+dim_product,Exact duplicate rows,0
+dim_shift,Exact duplicate rows,0
+dim_supplier,Exact duplicate rows,0
+fact_defects,Exact duplicate rows,935
+fact_downtime,Exact duplicate rows,1130
+fact_maintenance,Exact duplicate rows,76
+fact_production,Exact duplicate rows,200
+fact_production_orders,Exact duplicate rows,5
+sensor_readings_raw,Exact duplicate rows,2684
+fact_downtime,Swap reversed timestamps,678
+fact_downtime,Infer end_time from recorded duration (review),1372
+fact_downtime,Infer start_time from recorded duration (review),467
+fact_downtime,Recompute duration from timestamps,13623
+fact_downtime,Recover parent using unique date/shift/machine,1122
+fact_downtime,Align date with parent,0
+fact_downtime,Align shift_id with parent,0
+fact_downtime,Align machine_id with parent,519
+fact_downtime,Recover reason from exact comment match,34
+fact_downtime,Unknown reason retained as null,4872
+fact_downtime,Quarantine unresolved parent/time/key,2033
+fact_downtime,"Overlapping stops: retained for review, do not sum blindly",193
+fact_maintenance,Invalid close timestamp set null (not invented),120
+fact_maintenance,Completed without valid close time,498
+fact_maintenance,Negative parts_cost_usd set null,19
+fact_maintenance,Negative labor_hours set null,0
+fact_maintenance,Negative downtime_min set null,0
+fact_maintenance,Align corrective downtime with linked event,1007
+fact_maintenance,Unverified downtime link set null,104
+fact_maintenance,Quarantine unresolved required fields,0
