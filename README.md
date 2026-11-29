@@ -40,14 +40,30 @@ smart_factory_project/
 │
 ├── python/
 │   ├── load_staging.py
-│   └── test_connection.py
+│   ├── test_connection.py
+│   ├── load_dw_dims.py
+│   ├── load_dw_fact_production.py
+│   ├── load_dw_fact_downtime.py
+│   ├── load_dw_fact_defects.py
+│   ├── load_dw_fact_production_orders.py
+│   ├── load_dw_fact_maintenance.py
+│   ├── load_dw_fact_sensors.py
+│   └── run_dw_load.py
 │
 ├── sql/
 │   ├── 01_staging/
 │   │   └── 01_create_staging.sql
 │   │
-│   └── 02_dw/
-│       └── 02_create_dw_schema.sql
+│   ├── 02_dw/
+│   │   ├── 02_create_dw_schema.sql
+│   │   └── 03_dw_adjustments.sql
+│   │
+│   ├── 03_gold/
+│   │   ├── 04_gold_oee_views.sql
+│   │   └── 05_gold_downtime_maintenance_views.sql
+│   │
+│   └── 04_validation/
+│       └── 06_dw_validation.sql
 │
 ├── .gitignore
 ├── .env                 # Local configuration (not committed)
@@ -70,7 +86,7 @@ It uses three database schemas:
 | ----------- | ---------------------------------------------- |
 | `staging` | Stores raw source data before transformation   |
 | `dw`      | Contains the dimensional Data Warehouse        |
-| `gold`    | Reserved for business-ready analytical outputs |
+| `gold`    | Business-ready analytical views (OEE, downtime Pareto, MTBF / MTTR) |
 
 ---
 
@@ -201,14 +217,90 @@ The Data Warehouse schema was successfully created and verified in SQL Server.
 
 ---
 
+## ✅ Task 3: Loading Clean Data into the Data Warehouse, Gold Views & Validation
+
+### 1. Data Source
+
+The cleaned CSV files produced by the team's cleaning pipeline (`data/clean/team_clean/`) are loaded into the `dw` schema.
+Raw data and the staging layer are left unchanged.
+
+### 2. Schema Adjustments (`03_dw_adjustments.sql`)
+
+* `FactDowntime.StartTime` / `EndTime` changed from `TIME(0)` to `DATETIME2(0)`, because the source contains full date-times and night-shift events cross midnight.
+* An **Unknown member (Key = -1)** was added to `DimOperator`, `DimMaterialBatch`, `DimSupplier`, `DimDowntimeReason` and `DimDefectType`, so facts with missing keys keep valid foreign keys.
+
+### 3. Python Loaders
+
+| Script                              | Loads into                |        Rows |
+| ----------------------------------- | ------------------------- | ----------: |
+| `load_dw_dims.py`                   | 10 dimension tables       |       2,098 |
+| `load_dw_fact_production.py`        | `dw.FactProduction`       |      34,423 |
+| `load_dw_fact_downtime.py`          | `dw.FactDowntime`         |     155,565 |
+| `load_dw_fact_defects.py`           | `dw.FactDefects`          |     155,779 |
+| `load_dw_fact_production_orders.py` | `dw.FactProductionOrders` |       1,897 |
+| `load_dw_fact_maintenance.py`       | `dw.FactMaintenance`      |      12,970 |
+| `load_dw_fact_sensors.py`           | `dw.FactSensorReadings`   |     277,089 |
+| **Total**                           |                           | **639,821** |
+
+`run_dw_load.py` runs all loaders in the correct order. Every loader skips a table that already contains rows, so the pipeline is safe to re-run, and nothing is ever deleted.
+
+### 4. ETL Rules
+
+* Source IDs stored as decimals (for example `1.0`) are normalised to `1` before any join.
+* Surrogate keys are resolved from the dimensions already loaded in the DW.
+* Derived keys: `LineKey` comes from the machine, `SupplierKey` from the batch supplier, and the product / operator keys of `FactDowntime` and `FactDefects` come from the parent row in `FactProduction`.
+* Missing operator (741), batch (677), downtime reason (4,796) and defect type (2,356) map to the Unknown member. Missing numeric values (quantities, costs, sensor readings) stay `NULL`.
+* `DateKey` for maintenance and sensor readings uses the **plant day** (timestamp minus 6 hours, as the plant day starts at 06:00). This rule reproduces the date of every downtime event exactly.
+* 6 production orders have a due date after the last `DimDate` date (2026-06-30) and keep a `NULL` `DueDateKey`; 539 maintenance orders without a close time keep a `NULL` `ClosedAt`.
+* A loader stops without inserting anything if a required key cannot be resolved.
+
+### 5. Gold Views
+
+All OEE views are calculated from **pooled sums**, never as an average of percentages.
+
+| View                     | Purpose                                                      |
+| ------------------------ | ------------------------------------------------------------ |
+| `gold.v_oee_factory`     | Factory-level Availability, Performance, Quality and OEE     |
+| `gold.v_oee_line`        | OEE per production line                                      |
+| `gold.v_oee_machine`     | OEE per machine                                              |
+| `gold.v_oee_shift`       | OEE per shift                                                |
+| `gold.v_oee_day`         | OEE per plant day                                            |
+| `gold.v_downtime_pareto` | Downtime minutes by reason, with percentage and cumulative % |
+| `gold.v_micro_stops`     | Micro-stops and total stops per day, line and machine        |
+| `gold.v_mtbf_mttr`       | MTBF and MTTR per machine per month                          |
+
+### 6. Validation Results
+
+`06_dw_validation.sql` confirmed:
+
+* All 16 DW tables match the expected row counts.
+* No `NULL` values in required foreign keys.
+* No duplicate business IDs in any fact table.
+* Factory OEE (pooled): Availability **0.8781**, Performance **0.9103**, Quality **0.9850**, OEE **0.7874**.
+
+### 7. How to Run
+
+1. In SSMS, run `01_create_staging.sql`, `02_create_dw_schema.sql` and `03_dw_adjustments.sql`.
+2. Place the cleaned CSV files in `data/clean/team_clean/` and set `DB_URL` in the local `.env` file.
+3. Run `python python/run_dw_load.py`.
+4. Run the two scripts in `sql/03_gold/`, then `sql/04_validation/06_dw_validation.sql`.
+
+### 8. Deployment
+
+The same scripts and loaders were run against the SQL Server provided by the training initiative.
+Connection details are kept only in the local `.env` file and are not stored in the repository.
+
+---
+
 ## 📌 Current Project Status
 
 | Task   | Description                                                  | Status       |
 | ------ | ------------------------------------------------------------ | ------------ |
 | Task 1 | Repository Setup, Database Connection & Staging Data Loading | ✅ Completed |
 | Task 2 | Data Warehouse Schema Design & Implementation                | ✅ Completed |
+| Task 3 | Loading Clean Data into the DW, Gold Views & Validation      | ✅ Completed |
 
-**Current achievement:** Successfully established the project repository, loaded 659,537 records into 16 staging tables, and implemented a dimensional Data Warehouse containing 10 dimensions and 6 fact tables.
+**Current achievement:** Established the project repository, loaded 659,537 raw records into 16 staging tables, implemented a dimensional Data Warehouse (10 dimensions, 6 facts), loaded 639,821 cleaned records into it, and built validated Gold views for OEE, downtime Pareto, micro-stops and MTBF / MTTR.
 
 ---
 
