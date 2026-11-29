@@ -2,18 +2,51 @@
 .env
 .env.*
 
-# Python virtual environment
+# Python virtual environments
 .venv/
 venv/
+env/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
 
 # Data files
 *.csv
 *.xlsx
 *.xls
 
-# IDE
+# IDE and system files
 .vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files and logs
+*.log
+*.tmp
+*.zip
+
+# Raw and locally generated data
+smart_factory_data_v2/
+data/raw/
+data/clean/team_clean/
+notebooks/team_clean/
+notebooks/outputs/
+notebooks/outputs_archive_20261129/
+/Python_Handover/
+
+# Local diagnostic reports
+output_comparison.csv
+output_dependencies_report.txt
+output_inventory.csv
+output_references.txt
+
+# Outputs: keep the EDA report tables only
+/outputs/*
+!/outputs/eda/
+/outputs/eda/*
+!/outputs/eda/*.csv

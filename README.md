@@ -1,33 +1,66 @@
 
 # 🏭 Smart Factory Data Warehouse & Analytics
 
-An end-to-end Data Engineering project focused on building a centralized Data Warehouse for a smart manufacturing environment.
+An end-to-end Data Engineering project for a smart manufacturing environment: from raw factory data, through Python cleaning and exploratory analysis, to a SQL Server Data Warehouse (Star Schema) with validated Gold views for production monitoring, OEE, downtime, defects and maintenance analysis.
 
-The project uses manufacturing and production data to create a structured analytical database that supports production monitoring, machine performance analysis, downtime tracking, defect analysis, and maintenance reporting.
+---
+
+## 👥 Team & Responsibilities
+
+| Contributor      | Area                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| Mazen Ismail     | SQL Server staging layer, Data Warehouse schema, ETL loaders, Gold views and DW validation   |
+| Mahmoud Rashwan  | Python data cleaning, data integration and exploratory data analysis (EDA)                   |
+
+The Python project was developed in a separate repository ([mahmoud943190/smart_factory_project](https://github.com/mahmoud943190/smart_factory_project)) and merged into this repository together with its full commit history.
+
+---
+
+## 🧭 Pipeline Overview
+
+```text
+Raw CSV files
+     │
+     ├──► Python cleaning & integration (src/, notebooks/)  ──► cleaned CSVs (data/clean/team_clean/)
+     │                                                              │
+     │                                                              ▼
+     └──► Staging layer (SQL Server, raw copy)          Data Warehouse (dw schema, Star Schema)
+                                                                    │
+                                                                    ▼
+                                                  Gold views (OEE, downtime Pareto, MTBF / MTTR)
+                                                                    │
+                                                                    ▼
+                                                        Validation (06_dw_validation.sql)
+```
+
+* The **staging layer** keeps the raw source values untouched (every column is text).
+* The **cleaned CSVs** produced by the Python pipeline are the input of the DW loaders.
+* The **Gold views** are calculated from the DW and validated against the expected factory OEE.
 
 ---
 
 ## 🎯 Project Objectives
 
 * Integrate data from multiple manufacturing data sources.
-* Build a centralized SQL Server Data Warehouse.
-* Organize manufacturing data using a Star Schema.
-* Prepare a structured foundation for ETL and analytical reporting.
-* Support data-driven decision-making through organized production data.
+* Clean and validate the data with conservative, documented rules.
+* Build a centralized SQL Server Data Warehouse organised as a Star Schema.
+* Provide validated KPIs: OEE, downtime Pareto, micro-stops, MTBF and MTTR.
+* Support data-driven decision-making with traceable, reproducible results.
 
 ---
 
 ## 🛠️ Technologies Used
 
-| Technology   | Purpose                                |
-| ------------ | -------------------------------------- |
-| Python       | Data loading and database integration  |
-| Pandas       | CSV processing and data handling       |
-| SQL Server   | Database and Data Warehouse            |
-| SQL          | Database schema design and management  |
-| SQLAlchemy   | Python–SQL Server connectivity        |
-| PyODBC       | SQL Server connectivity                |
-| Git & GitHub | Version control and project management |
+| Technology         | Purpose                                              |
+| ------------------ | ---------------------------------------------------- |
+| Python             | Data cleaning, EDA and database loading              |
+| Pandas / NumPy     | Data processing                                      |
+| Matplotlib         | Charts in the EDA notebooks                          |
+| Jupyter Notebook   | Cleaning and EDA notebooks                           |
+| SQL Server         | Staging layer, Data Warehouse and Gold views         |
+| T-SQL              | Schema design, views and validation                  |
+| SQLAlchemy / PyODBC | Python to SQL Server connectivity                   |
+| Git & GitHub       | Version control and collaboration                    |
 
 ---
 
@@ -37,8 +70,21 @@ The project uses manufacturing and production data to create a structured analyt
 smart_factory_project/
 │
 ├── docs/
+│   ├── Python_Handover.md
+│   ├── EDA_Summary.md
+│   └── Python_Team_README.md
 │
-├── python/
+├── notebooks/
+│   ├── Smart_Factory_Full_Cleaning.ipynb
+│   ├── Smart_Factory_Python_Lead.ipynb
+│   └── Smart_Factory_EDA.ipynb
+│
+├── outputs/
+│   └── eda/                 # EDA report tables (CSV)
+│
+├── src/                     # Python cleaning & EDA pipeline
+│
+├── python/                  # SQL Server loaders
 │   ├── load_staging.py
 │   ├── test_connection.py
 │   ├── load_dw_dims.py
@@ -53,40 +99,60 @@ smart_factory_project/
 ├── sql/
 │   ├── 01_staging/
 │   │   └── 01_create_staging.sql
-│   │
 │   ├── 02_dw/
 │   │   ├── 02_create_dw_schema.sql
 │   │   └── 03_dw_adjustments.sql
-│   │
 │   ├── 03_gold/
 │   │   ├── 04_gold_oee_views.sql
 │   │   └── 05_gold_downtime_maintenance_views.sql
-│   │
 │   └── 04_validation/
 │       └── 06_dw_validation.sql
 │
+├── requirements.txt
 ├── .gitignore
-├── .env                 # Local configuration (not committed)
+├── .env                     # Local configuration (not committed)
 └── README.md
 ```
 
-**Note:** Raw CSV files, virtual environments, and local environment configuration files are excluded from GitHub.
+**Not committed to GitHub:** raw CSV files, cleaned CSV files (`data/clean/team_clean/`), virtual environments and the local `.env` file (it contains the database connection). Only the EDA report tables in `outputs/eda/` are kept.
 
 ---
 
 ## 🗄️ Database Architecture
 
-The project database is named:
+The project database is named `smartfactory` and uses three schemas:
 
-`smartfactory`
+| Schema    | Purpose                                                              |
+| --------- | -------------------------------------------------------------------- |
+| `staging` | Raw source data before transformation                                |
+| `dw`      | Dimensional Data Warehouse (10 dimensions, 6 facts)                  |
+| `gold`    | Business-ready analytical views (OEE, downtime Pareto, MTBF / MTTR)  |
 
-It uses three database schemas:
+---
 
-| Schema      | Purpose                                        |
-| ----------- | ---------------------------------------------- |
-| `staging` | Stores raw source data before transformation   |
-| `dw`      | Contains the dimensional Data Warehouse        |
-| `gold`    | Business-ready analytical views (OEE, downtime Pareto, MTBF / MTTR) |
+## 🐍 Python Cleaning, Integration & EDA
+
+Developed by Mahmoud Rashwan.
+
+**Data cleaning and validation**
+* Missing-value and duplicate-record analysis.
+* Data type, consistency and parent-reference (foreign key) validation.
+* Defect and sensor data corrections.
+* Quarantine of unresolved or invalid records, with cleaning audit reports.
+
+**Data integration**
+* Downtime and maintenance integration, with duplicate and overlapping-event reviews.
+* Issue register and integration profiling.
+
+**Exploratory data analysis** (`outputs/eda/`)
+* OEE (factory, line, machine and shift), downtime Pareto, defect and scrap analysis.
+* Maintenance reliability, sensor-production correlations and financial loss (COPQ).
+
+| Component            | Content                                                                         |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `src/`               | `clean_dimensions.py`, `pipeline.py`, `analysis.py`, `run_all.py`               |
+| `notebooks/`         | Full cleaning, Python lead (orchestration and integration) and EDA notebooks    |
+| `docs/`              | `Python_Handover.md`, `EDA_Summary.md`, original Python README                  |
 
 ---
 
@@ -292,15 +358,60 @@ Connection details are kept only in the local `.env` file and are not stored in 
 
 ---
 
+## ▶️ How to Run
+
+### A. Python cleaning and EDA
+
+1. Create and activate a virtual environment, then install the dependencies:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+2. Run the notebooks in this order: `Smart_Factory_Full_Cleaning`, `Smart_Factory_Python_Lead`, `Smart_Factory_EDA`.
+   Details: `docs/Python_Handover.md`.
+
+### B. SQL Server Data Warehouse
+
+1. In SSMS, run `01_create_staging.sql`, `02_create_dw_schema.sql` and `03_dw_adjustments.sql`.
+2. Create a local `.env` file in the project root with the connection string (placeholders shown):
+
+```text
+DB_URL=mssql+pyodbc://<user>:<password>@<server>/smartfactory?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes
+```
+
+3. Check the connection: `python python/test_connection.py`
+4. Place the cleaned CSV files in `data/clean/team_clean/` and run: `python python/run_dw_load.py`
+5. Run the two scripts in `sql/03_gold/`, then `sql/04_validation/06_dw_validation.sql`.
+
+---
+
+## ⚠️ Data Quality & Limitations
+
+* Cleaning is conservative: missing or uncertain values are not replaced with invented values.
+* Quarantined records need further review, and some timestamps and downtime reason classifications still require validation.
+* Overlapping downtime events must not be summed as unique downtime without reconciliation.
+* At fine grains (machine x shift x day) an OEE ratio can exceed 1.0 because of source data differences.
+* The financial loss estimates depend on the available production and cost information.
+* Final sign-off of the business KPIs still requires comparison with the approved Power BI outputs.
+
+See `docs/EDA_Summary.md` and `docs/Python_Handover.md` for details.
+
+---
+
 ## 📌 Current Project Status
 
-| Task   | Description                                                  | Status       |
-| ------ | ------------------------------------------------------------ | ------------ |
-| Task 1 | Repository Setup, Database Connection & Staging Data Loading | ✅ Completed |
-| Task 2 | Data Warehouse Schema Design & Implementation                | ✅ Completed |
-| Task 3 | Loading Clean Data into the DW, Gold Views & Validation      | ✅ Completed |
+| Area                                                         | Status        |
+| ------------------------------------------------------------ | ------------- |
+| Task 1: Repository setup, database connection and staging    | ✅ Completed  |
+| Task 2: Data Warehouse schema design and implementation      | ✅ Completed  |
+| Task 3: Loading clean data into the DW, Gold views, validation | ✅ Completed |
+| Python cleaning, integration and EDA                         | ✅ Completed  |
+| Cross-validation of Python EDA against SQL Gold views and Power BI | ⏳ Pending |
 
-**Current achievement:** Established the project repository, loaded 659,537 raw records into 16 staging tables, implemented a dimensional Data Warehouse (10 dimensions, 6 facts), loaded 639,821 cleaned records into it, and built validated Gold views for OEE, downtime Pareto, micro-stops and MTBF / MTTR.
+**Current achievement:** 659,537 raw records in 16 staging tables, a dimensional Data Warehouse (10 dimensions, 6 facts) loaded with 639,821 cleaned records, and validated Gold views for OEE, downtime Pareto, micro-stops and MTBF / MTTR (factory OEE 0.7874).
 
 ---
 
