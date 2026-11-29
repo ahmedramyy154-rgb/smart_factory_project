@@ -1,0 +1,6 @@
+table,key,null_keys,duplicate_keys
+fact_production,production_id,0,0
+fact_downtime,downtime_id,0,0
+fact_maintenance,work_order_id,0,0
+fact_defects,defect_record_id,0,0
+sensor_readings,reading_id,0,0

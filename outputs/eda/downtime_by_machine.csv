@@ -1,0 +1,27 @@
+machine_id,machine_name,line_id,duration_min
+14,Carbonated Filler,L3,107766
+8,Hot-Fill Filler,L2,96203
+4,Capper,L1,95666
+9,Juice Capper,L2,92501
+15,CSD Capper,L3,91683
+19,Can Filler,L4,87360
+10,Cooling Tunnel,L2,83487
+20,Can Seamer,L4,81916
+12,CSD Blow Molder,L3,76919
+3,Filler,L1,76798
+6,Juice Blow Molder,L2,74496
+2,Blow Molder,L1,72600
+24,Glass Filler,L5,69861
+17,Shrink Packer,L3,69276
+11,Juice Labeler & Packer,L2,66665
+1,Injection Molder,L1,65529
+16,CSD Labeler,L3,64740
+22,Can Tray Packer,L4,64287
+5,Labeler & Packer,L1,60369
+7,Juice Rinser,L2,58836
+13,CSD Rinser,L3,58291
+18,Depalletizer,L4,57232
+23,Bottle Washer,L5,56775
+25,Crown Capper,L5,56761
+21,Tunnel Warmer,L4,52249
+26,Glass Labeler & Packer,L5,49882

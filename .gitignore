@@ -1,32 +1,68 @@
 
-# Python cache
+# ==================================================
+# PYTHON
+# ==================================================
 __pycache__/
 *.py[cod]
+*.pyo
 
-# Virtual environment
+# ==================================================
+# VIRTUAL ENVIRONMENTS
+# ==================================================
 .venv/
 venv/
+env/
 
-# Jupyter checkpoints
+# ==================================================
+# JUPYTER
+# ==================================================
 .ipynb_checkpoints/
 
-# Temporary files
+# ==================================================
+# IDE AND SYSTEM FILES
+# ==================================================
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ==================================================
+# TEMPORARY FILES AND LOGS
+# ==================================================
 *.log
 *.tmp
-
-
-
 *.zip
-notebooks/outputs/
-notebooks/team_clean/
 
-
-
-.DS_Store
-
-# Raw datasets
-data/raw/
+# ==================================================
+# RAW DATA
+# ==================================================
 smart_factory_data_v2/
-.vscode/
+data/raw/
+
+# ==================================================
+# ARCHIVED OUTPUTS
+# ==================================================
 notebooks/outputs/
+notebooks/outputs_archive_20261129/
+
+
+# ==================================================
+# LOCAL DIAGNOSTIC REPORTS
+# ==================================================
+output_comparison.csv
+output_dependencies_report.txt
+output_inventory.csv
+output_references.txt
+
 notebooks/team_clean/
+
+data/clean/team_clean/
+
+
+# Local generated outputs - keep EDA reports only
+/outputs/*
+!/outputs/eda/
+/outputs/eda/*
+!/outputs/eda/*.csv
+
+# Local handover datasets and reports
+/Python_Handover/

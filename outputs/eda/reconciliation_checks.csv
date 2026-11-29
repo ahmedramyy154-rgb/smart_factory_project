@@ -1,0 +1,6 @@
+check,value
+Downtime fact sum minus production downtime sum (minutes),81.0
+Defect fact quantity sum minus production defective units,-213.0
+Production run-time equation violations,0.0
+Production unit equation violations,0.0
+Defective units equation violations,0.0

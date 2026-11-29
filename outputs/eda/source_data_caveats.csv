@@ -1,0 +1,6 @@
+item,count,impact
+Downtime rows with unknown reason,4796,Cannot classify these minutes as planned or unplanned.
+Defect rows with missing cost_lost,1628,COPQ sum excludes missing cost values; interpret as incomplete if missing costs are material.
+Maintenance rows with missing closed_at,539,These rows cannot contribute to MTTR elapsed-time calculation.
+Production rows with missing operator_id,741,Operator-level comparisons have incomplete coverage.
+Production rows with missing batch_id,677,Batch/supplier/quality-grade comparisons have incomplete coverage.

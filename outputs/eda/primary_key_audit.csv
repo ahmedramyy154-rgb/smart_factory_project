@@ -1,0 +1,17 @@
+table,key,missing,duplicates
+dim_date,date,0,0
+dim_defect_type,defect_id,0,0
+dim_downtime_reason,reason_id,0,0
+dim_line,line_id,0,0
+dim_machine,machine_id,0,0
+dim_material_batch,batch_id,0,0
+dim_operator,operator_id,0,0
+dim_product,product_id,0,0
+dim_shift,shift_id,0,0
+dim_supplier,supplier_id,0,0
+fact_production,production_id,0,0
+fact_downtime,downtime_id,0,0
+fact_maintenance,work_order_id,0,0
+fact_defects,defect_record_id,0,0
+fact_production_orders,order_id,0,0
+sensor_readings,reading_id,0,0

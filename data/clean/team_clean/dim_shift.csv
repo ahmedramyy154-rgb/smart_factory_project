@@ -1,4 +1,0 @@
-shift_id,shift_name,start_time,end_time,planned_minutes
-1,Morning,06:00,14:00,450
-2,Evening,14:00,22:00,450
-3,Night,22:00,06:00,450

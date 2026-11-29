@@ -1,0 +1,7 @@
+area,limitation,treatment
+Downtime reconciliation,fact_downtime duration total differs from fact_production downtime_min total.,Keep both measures distinct and disclose the 81-minute difference.
+Defect quantity reconciliation,fact_defects quantity total differs from production defective_units.,Use production fact for plant defect rate; use defect fact for defect-type mix and recorded COPQ.
+Missing and zero defect costs,1628 records have missing cost_lost; 1485 records have zero cost despite positive quantity.,Report recorded COPQ only; investigate zero-cost records with the business owner. Do not impute.
+Maintenance repair times,481 completed corrective work orders lack valid repair timestamps.,Report MTTR coverage and avoid treating missing repair times as zero.
+Sensor interpretation,Sensor values are aggregated to machine-day before comparison.,Correlations are associations only; they do not prove causation.
+Downtime cost coverage,"764 production rows lack one or more required price/cost inputs; 44,951 downtime minutes are on rows with missing selling price.","Report the estimate as partial coverage, not total factory downtime cost."

@@ -1,6 +1,0 @@
-line_id,line_name,product_category,building,shifts_per_day,operating_days
-L1,Still Water PET Line,Water,Hall A,3,"Mon-Thu,Sat,Sun"
-L2,Juice Hot-Fill Line,Juice,Hall A,3,"Mon-Thu,Sat,Sun"
-L3,Carbonated Soft Drinks Line,CSD,Hall B,3,"Mon-Thu,Sat,Sun (+Fri May-Sep)"
-L4,Canning Line,Cans,Hall C,3,"Mon-Thu,Sat,Sun"
-L5,Glass Bottle Line,Glass,Hall D,2,"Mon-Thu,Sat,Sun"
