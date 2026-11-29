@@ -1,0 +1,11 @@
+question_no,business_question,evidence_output
+1,Overall factory production performance,overall_oee.csv; daily_production_oee.csv
+2,OEE of each machine,oee_by_machine.csv
+3,Machines with highest downtime,downtime_by_machine.csv
+4,Main causes of downtime,downtime_pareto.csv
+5,Highest scrap rates by product and machine,scrap_rate_by_product.csv; scrap_rate_by_machine.csv
+6,Shifts with lowest production efficiency,oee_by_shift.csv
+7,Factors associated with higher defect rates,defect_rate_by_*.csv; sensor_production_spearman_correlations.csv
+8,Estimated financial losses,financial_loss_summary.csv
+9,Maintenance patterns and breakdowns,maintenance_kpis_by_machine.csv
+10,Actions to improve efficiency and reduce losses,Interpret findings and validate proposed actions with stakeholders

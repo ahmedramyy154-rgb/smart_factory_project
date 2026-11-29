@@ -1,0 +1,14 @@
+child_table,child_column,parent_table,parent_column,null_values,invalid_non_null
+fact_production,machine_id,dim_machine,machine_id,0,0
+fact_production,product_id,dim_product,product_id,0,0
+fact_production,shift_id,dim_shift,shift_id,0,0
+fact_production,operator_id,dim_operator,operator_id,741,0
+fact_production,batch_id,dim_material_batch,batch_id,677,0
+fact_production,date,dim_date,date,0,0
+fact_downtime,production_id,fact_production,production_id,0,0
+fact_downtime,reason_id,dim_downtime_reason,reason_id,4796,0
+fact_maintenance,machine_id,dim_machine,machine_id,0,0
+fact_maintenance,downtime_id,fact_downtime,downtime_id,505,0
+fact_defects,production_id,fact_production,production_id,0,0
+fact_defects,defect_id,dim_defect_type,defect_id,2356,0
+sensor_readings,machine_id,dim_machine,machine_id,0,0

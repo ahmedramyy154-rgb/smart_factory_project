@@ -1,0 +1,31 @@
+defect_id,defect_name,defect_category,records,quantity,cost_lost_usd
+9.0,Leaking Bottle,Assembly,11908,255289.0,52761.34
+7.0,Underfill,Dimensional,10095,223431.0,20541.1
+21.0,Seam Defect,Assembly,1358,179435.0,46427.22
+4.0,Uneven Wall Thickness,Dimensional,4146,162801.0,13000.81
+6.0,Surface Scratch,Surface,9646,158792.0,17205.77
+3.0,Resin Contamination,Material,5491,158170.0,12222.57
+5.0,Neck Deformation,Dimensional,5517,153368.0,16027.34
+10.0,Loose Cap,Assembly,8306,152516.0,15910.88
+20.0,Dented Can,Surface,4047,140623.0,22739.72
+14.0,Carton Damage,Assembly,6390,123772.0,33314.09
+8.0,Overfill,Dimensional,9966,122540.0,10876.32
+12.0,Label Misalignment,Surface,10011,109573.0,13049.18
+15.0,Flat Product / Low CO2,Process,2785,101704.0,17547.18
+28.0,Wrong Pack Count,Assembly,5569,99711.0,11968.26
+11.0,Cap Damage,Assembly,5033,95267.0,21649.88
+13.0,Wrinkled Label,Surface,9895,89505.0,10334.42
+22.0,Can Underfill,Dimensional,1350,89281.0,20650.88
+26.0,Dirty Bottle,Contamination,7316,82199.0,4075.85
+19.0,Under-Pasteurization,Process,2720,79310.0,24500.65
+30.0,Foreign Particle,Contamination,5043,71867.0,10830.79
+23.0,Illegible Date Code,Surface,9391,64569.0,8404.13
+29.0,Shrink Film Tear,Assembly,1424,60408.0,11488.52
+,,,2356,46629.0,6934.59
+27.0,Label Glue Smear,Surface,7008,44403.0,5605.34
+1.0,Short Shot,Dimensional,1345,38220.0,2685.78
+17.0,Hot-Fill Temp Deviation,Process,1362,34782.0,13191.42
+24.0,Cracked/Chipped Glass,Material,2698,34517.0,7995.01
+2.0,Flash,Surface,1350,34157.0,2374.5
+25.0,Crown Cap Leak,Assembly,897,20410.0,6210.89
+18.0,Sediment/Cloudiness,Material,1356,18554.0,6522.68

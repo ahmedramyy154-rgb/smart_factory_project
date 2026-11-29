@@ -1,0 +1,17 @@
+table,rows,columns,duplicate_rows,missing_cells
+dim_date,546,15,0,526
+dim_defect_type,30,4,0,0
+dim_downtime_reason,24,4,0,0
+dim_line,5,6,0,0
+dim_machine,26,11,0,0
+dim_material_batch,1343,6,0,45
+dim_operator,86,8,0,13
+dim_product,18,10,0,1
+dim_shift,3,5,0,0
+dim_supplier,17,6,0,0
+fact_defects,155779,6,0,3990
+fact_downtime,155565,12,0,149387
+fact_maintenance,12970,13,0,1628
+fact_production,34423,18,0,1421
+fact_production_orders,1897,13,0,0
+sensor_readings,277089,8,0,40520

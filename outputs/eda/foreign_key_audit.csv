@@ -1,0 +1,13 @@
+child_table,child_column,parent_table,parent_column,non_null_child_keys,invalid_references,audit_scope
+fact_production,machine_id,dim_machine,machine_id,34423,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_production,shift_id,dim_shift,shift_id,34423,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_production,product_id,dim_product,product_id,34423,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_production,operator_id,dim_operator,operator_id,33682,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_production,batch_id,dim_material_batch,batch_id,33746,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_production,date,dim_date,date,34423,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_downtime,reason_id,dim_downtime_reason,reason_id,150769,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_downtime,machine_id,dim_machine,machine_id,155565,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_downtime,shift_id,dim_shift,shift_id,155565,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_maintenance,machine_id,dim_machine,machine_id,12970,0,Selected analytical relationships; not an exhaustive DW constraint audit
+fact_defects,defect_id,dim_defect_type,defect_id,153423,0,Selected analytical relationships; not an exhaustive DW constraint audit
+sensor_readings,machine_id,dim_machine,machine_id,277089,0,Selected analytical relationships; not an exhaustive DW constraint audit

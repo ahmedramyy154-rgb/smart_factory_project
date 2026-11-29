@@ -1,0 +1,26 @@
+reason_id,reason_name,category,is_planned,duration_min,cumulative_pct
+1.0,Mechanical Breakdown,Mechanical,False,427438,22.637949991208316
+7.0,Product Changeover,Setup/Changeover,True,270177,36.947050760851376
+8.0,Machine Warm-up/Setup,Setup/Changeover,True,176793,46.31035279014145
+10.0,Lubrication/Cleaning,Maintenance,True,132266,53.315418071041044
+4.0,Sensor Fault,Electrical,False,110964,59.19228789268638
+2.0,Conveyor Jam,Mechanical,False,110609,65.0503562220758
+3.0,Motor Overload,Electrical,False,89581,69.79474066651555
+,,,,71160,73.56351302969894
+18.0,CIP Cleaning (flavor change),Setup/Changeover,True,66396,77.07997466300311
+23.0,Waiting for Technician,Maintenance,False,66071,80.57922366255188
+5.0,Raw Material Shortage,Material Shortage,False,58323,83.6681234733718
+11.0,Operator Absence/Delay,Operator Issue,False,43929,85.99468897565234
+19.0,Quality Hold/Inspection,Quality,False,36654,87.9359562915619
+22.0,PLC/Software Fault,Electrical,False,35065,89.79306706889503
+20.0,Label/Cap/Film Shortage,Material Shortage,False,33880,91.58741793545845
+6.0,Material Quality Hold,Material Shortage,False,33005,93.33542709575732
+9.0,Planned Maintenance,Maintenance,True,30265,94.93832051301064
+14.0,Compressed Air Loss,Utilities,False,28228,96.43333043808006
+12.0,Operator Error,Operator Issue,False,19892,97.48684954781088
+24.0,Break Overrun,Operator Issue,False,16259,98.34795789313125
+21.0,Glass Breakage Cleanup,Mechanical,False,12770,99.02428199484362
+15.0,Chiller/Cooling Failure,Utilities,False,9556,99.53038638920255
+16.0,CO2 Supply Issue,Utilities,False,5160,99.80367005128835
+13.0,Power Outage,Utilities,False,3325,99.97976853509364
+17.0,Seamer Tooling Wear,Mechanical,False,382,100.0

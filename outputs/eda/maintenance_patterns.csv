@@ -1,0 +1,529 @@
+machine_id,wo_type,failure_mode,priority,status,work_order_count
+15,Corrective,Gearbox,Medium,Completed,92
+4,Corrective,Belt/chain break,Medium,Completed,89
+4,Corrective,Shaft misalignment,Medium,Completed,88
+10,Corrective,Cooling pump,Medium,Completed,87
+14,Corrective,Hydraulic leak,Medium,Completed,84
+4,Corrective,Bearing failure,Medium,Completed,84
+10,Corrective,Chiller compressor,Medium,Completed,84
+9,Corrective,Pneumatic cylinder,Medium,Completed,84
+8,Corrective,Belt/chain break,Medium,Completed,83
+9,Corrective,Hydraulic leak,Medium,Completed,82
+14,Corrective,Shaft misalignment,Medium,Completed,82
+3,Corrective,Shaft misalignment,Medium,Completed,81
+14,Corrective,Belt/chain break,Medium,Completed,80
+15,Corrective,Pneumatic cylinder,Medium,Completed,80
+8,Corrective,Pneumatic cylinder,Medium,Completed,80
+4,Corrective,Gearbox,Medium,Completed,79
+6,Corrective,Gearbox,Medium,Completed,79
+9,Corrective,Gearbox,Medium,Completed,79
+9,Corrective,Bearing failure,Medium,Completed,79
+12,Corrective,Pneumatic cylinder,Medium,Completed,78
+4,Corrective,Hydraulic leak,Medium,Completed,77
+3,Corrective,Gearbox,Medium,Completed,77
+9,Corrective,Belt/chain break,Medium,Completed,77
+2,Corrective,Gearbox,Medium,Completed,75
+12,Corrective,Belt/chain break,Medium,Completed,74
+14,Corrective,Gearbox,Medium,Completed,74
+14,Corrective,Pneumatic cylinder,Medium,Completed,74
+3,Corrective,Pneumatic cylinder,Medium,Completed,74
+12,Corrective,Bearing failure,Medium,Completed,74
+9,Corrective,Shaft misalignment,Medium,Completed,73
+15,Corrective,Hydraulic leak,Medium,Completed,72
+6,Corrective,Hydraulic leak,Medium,Completed,72
+15,Corrective,Bearing failure,Medium,Completed,71
+14,Corrective,Bearing failure,Medium,Completed,71
+15,Corrective,Shaft misalignment,Medium,Completed,70
+3,Corrective,Belt/chain break,Medium,Completed,70
+12,Corrective,Hydraulic leak,Medium,Completed,69
+3,Corrective,Hydraulic leak,Medium,Completed,69
+19,Corrective,Belt/chain break,Medium,Completed,68
+15,Corrective,Belt/chain break,Medium,Completed,67
+2,Corrective,Pneumatic cylinder,Medium,Completed,67
+2,Corrective,Hydraulic leak,Medium,Completed,67
+19,Corrective,Shaft misalignment,Medium,Completed,67
+14,Corrective,CO2 regulator,Medium,Completed,67
+11,Corrective,Bearing failure,Medium,Completed,66
+6,Corrective,Pneumatic cylinder,Medium,Completed,65
+8,Corrective,Bearing failure,Medium,Completed,65
+2,Corrective,Belt/chain break,Medium,Completed,64
+20,Corrective,Bearing failure,Medium,Completed,64
+3,Corrective,Bearing failure,Medium,Completed,64
+11,Corrective,Belt/chain break,Medium,Completed,62
+12,Corrective,Gearbox,Medium,Completed,62
+14,Corrective,Supply line,Medium,Completed,62
+6,Corrective,Bearing failure,Medium,Completed,62
+19,Corrective,Pneumatic cylinder,Medium,Completed,62
+20,Corrective,Shaft misalignment,Medium,Completed,62
+12,Corrective,Shaft misalignment,Medium,Completed,61
+1,Corrective,Hydraulic leak,Medium,Completed,61
+20,Corrective,Hydraulic leak,Medium,Completed,60
+8,Corrective,Gearbox,Medium,Completed,60
+4,Corrective,Pneumatic cylinder,Medium,Completed,60
+2,Corrective,Shaft misalignment,Medium,Completed,59
+2,Corrective,Bearing failure,Medium,Completed,58
+5,Corrective,Shaft misalignment,Medium,Completed,57
+24,Corrective,Shaft misalignment,Medium,Completed,57
+6,Corrective,Belt/chain break,Medium,Completed,57
+8,Corrective,Shaft misalignment,Medium,Completed,57
+8,Corrective,Hydraulic leak,Medium,Completed,57
+1,Corrective,Bearing failure,Medium,Completed,56
+24,Corrective,Gearbox,Medium,Completed,56
+19,Corrective,Bearing failure,Medium,Completed,56
+19,Corrective,Hydraulic leak,Medium,Completed,55
+6,Corrective,Shaft misalignment,Medium,Completed,55
+20,Corrective,Gearbox,Medium,Completed,55
+1,Corrective,Belt/chain break,Medium,Completed,55
+17,Corrective,Shaft misalignment,Medium,Completed,54
+19,Corrective,Gearbox,Medium,Completed,54
+26,Corrective,Gearbox,Medium,Completed,54
+22,Corrective,Belt/chain break,Medium,Completed,53
+7,Corrective,Belt/chain break,Medium,Completed,53
+5,Corrective,Bearing failure,Medium,Completed,53
+1,Corrective,Pneumatic cylinder,Medium,Completed,52
+16,Corrective,Gearbox,Medium,Completed,52
+16,Corrective,Pneumatic cylinder,Medium,Completed,52
+11,Corrective,Pneumatic cylinder,Medium,Completed,52
+16,Corrective,Belt/chain break,Medium,Completed,51
+5,Corrective,Gearbox,Medium,Completed,51
+22,Corrective,Hydraulic leak,Medium,Completed,51
+10,Corrective,Hydraulic leak,Medium,Completed,51
+24,Corrective,Hydraulic leak,Medium,Completed,51
+11,Corrective,Shaft misalignment,Medium,Completed,51
+17,Corrective,Hydraulic leak,Medium,Completed,50
+13,Corrective,Hydraulic leak,Medium,Completed,50
+13,Corrective,Gearbox,Medium,Completed,50
+17,Corrective,Pneumatic cylinder,Medium,Completed,50
+18,Corrective,Shaft misalignment,Medium,Completed,50
+11,Corrective,Gearbox,Medium,Completed,50
+10,Corrective,Belt/chain break,Medium,Completed,50
+17,Corrective,Gearbox,Medium,Completed,49
+4,Corrective,Overload trip,Medium,Completed,49
+20,Corrective,Belt/chain break,Medium,Completed,49
+25,Corrective,Pneumatic cylinder,Medium,Completed,49
+7,Corrective,Shaft misalignment,Medium,Completed,48
+10,Corrective,Pneumatic cylinder,Medium,Completed,48
+5,Corrective,Hydraulic leak,Medium,Completed,48
+7,Corrective,Hydraulic leak,Medium,Completed,47
+17,Corrective,Belt/chain break,Medium,Completed,47
+10,Corrective,Gearbox,Medium,Completed,47
+22,Corrective,Gearbox,Medium,Completed,47
+7,Corrective,Bearing failure,Medium,Completed,47
+25,Corrective,Belt/chain break,Medium,Completed,47
+21,Corrective,Belt/chain break,Medium,Completed,46
+11,Corrective,Hydraulic leak,Medium,Completed,46
+5,Corrective,Pneumatic cylinder,Medium,Completed,46
+22,Corrective,Bearing failure,Medium,Completed,46
+10,Corrective,Shaft misalignment,Medium,Completed,45
+22,Corrective,Shaft misalignment,Medium,Completed,45
+7,Corrective,Pneumatic cylinder,Medium,Completed,45
+26,Corrective,Hydraulic leak,Medium,Completed,44
+25,Corrective,Shaft misalignment,Medium,Completed,44
+1,Corrective,Gearbox,Medium,Completed,44
+14,Corrective,Motor winding,Medium,Completed,44
+14,Corrective,Overload trip,Medium,Completed,43
+13,Corrective,Bearing failure,Medium,Completed,43
+20,Corrective,Pneumatic cylinder,Medium,Completed,43
+21,Corrective,Hydraulic leak,Medium,Completed,43
+1,Corrective,Shaft misalignment,Medium,Completed,43
+25,Corrective,Gearbox,Medium,Completed,43
+24,Corrective,Belt/chain break,Medium,Completed,42
+16,Corrective,Hydraulic leak,Medium,Completed,41
+23,Corrective,Pneumatic cylinder,Medium,Completed,41
+23,Corrective,Hydraulic leak,Medium,Completed,41
+7,Corrective,Gearbox,Medium,Completed,41
+26,Corrective,Shaft misalignment,Medium,Completed,41
+16,Corrective,Bearing failure,Medium,Completed,41
+24,Corrective,Pneumatic cylinder,Medium,Completed,41
+26,Corrective,Pneumatic cylinder,Medium,Completed,40
+26,Corrective,Belt/chain break,Medium,Completed,40
+16,Corrective,Shaft misalignment,Medium,Completed,40
+23,Corrective,Shaft misalignment,Medium,Completed,40
+21,Corrective,Gearbox,Medium,Completed,39
+6,Corrective,VFD fault,Medium,Completed,39
+13,Corrective,Shaft misalignment,Medium,Completed,39
+24,Corrective,Bearing failure,Medium,Completed,38
+12,Corrective,VFD fault,Medium,Completed,38
+25,Corrective,Bearing failure,Medium,Completed,38
+18,Corrective,Pneumatic cylinder,Medium,Completed,38
+22,Corrective,Pneumatic cylinder,Medium,Completed,38
+4,Corrective,Motor winding,Medium,Completed,38
+17,Corrective,Bearing failure,Medium,Completed,38
+25,Corrective,Hydraulic leak,Medium,Completed,38
+15,Corrective,Overload trip,Medium,Completed,38
+18,Corrective,Hydraulic leak,Medium,Completed,37
+18,Corrective,Bearing failure,Medium,Completed,37
+10,Corrective,Bearing failure,Medium,Completed,37
+8,Corrective,General fault,Medium,Completed,37
+2,Corrective,VFD fault,Medium,Completed,37
+15,Corrective,VFD fault,Medium,Completed,37
+4,Corrective,VFD fault,Medium,Completed,37
+8,Corrective,Overload trip,Medium,Completed,36
+19,Corrective,Overload trip,Medium,Completed,35
+3,Corrective,Motor winding,Medium,Completed,35
+18,Corrective,Belt/chain break,Medium,Completed,35
+8,Corrective,VFD fault,Medium,Completed,35
+5,Corrective,Belt/chain break,Medium,Completed,35
+8,Corrective,Motor winding,Medium,Completed,35
+15,Corrective,Motor winding,Medium,Completed,35
+23,Corrective,Bearing failure,Medium,Completed,34
+26,Corrective,Bearing failure,Medium,Completed,34
+19,Corrective,VFD fault,Medium,Completed,34
+23,Corrective,Gearbox,Medium,Completed,34
+20,Corrective,Motor winding,Medium,Completed,34
+21,Corrective,Bearing failure,Medium,Completed,34
+6,Corrective,Overload trip,Medium,Completed,33
+9,Corrective,VFD fault,Medium,Completed,33
+12,Corrective,Motor winding,Medium,Completed,33
+23,Corrective,Belt/chain break,Medium,Completed,32
+4,Corrective,General fault,Medium,Completed,32
+21,Corrective,Shaft misalignment,Medium,Completed,32
+18,Corrective,Gearbox,Medium,Completed,32
+3,Corrective,Overload trip,Medium,Completed,32
+14,Corrective,VFD fault,Medium,Completed,32
+14,Corrective,General fault,Medium,Completed,32
+2,Corrective,Overload trip,Medium,Completed,31
+19,Corrective,Motor winding,Medium,Completed,31
+6,Corrective,Motor winding,Medium,Completed,30
+21,Corrective,Pneumatic cylinder,Medium,Completed,30
+13,Corrective,Belt/chain break,Medium,Completed,30
+5,Corrective,Motor winding,Medium,Completed,29
+9,Corrective,Motor winding,Medium,Completed,29
+3,Corrective,VFD fault,Medium,Completed,28
+15,Corrective,General fault,Medium,Completed,28
+20,Corrective,VFD fault,Medium,Completed,27
+17,Corrective,General fault,Medium,Completed,27
+6,Corrective,General fault,Medium,Completed,27
+17,Corrective,Motor winding,Medium,Completed,27
+11,Corrective,Overload trip,Medium,Completed,26
+25,Corrective,Overload trip,Medium,Completed,26
+1,Corrective,Motor winding,Medium,Completed,25
+13,Corrective,Pneumatic cylinder,Medium,Completed,25
+3,Corrective,General fault,Medium,Completed,25
+16,Corrective,VFD fault,Medium,Completed,25
+17,Corrective,VFD fault,Medium,Completed,25
+5,Corrective,VFD fault,Medium,Completed,25
+2,Corrective,General fault,Medium,Completed,25
+20,Corrective,General fault,Medium,Completed,25
+18,Corrective,Overload trip,Medium,Completed,24
+9,Corrective,General fault,Medium,Completed,24
+22,Corrective,General fault,Medium,Completed,24
+22,Corrective,Motor winding,Medium,Completed,24
+1,Corrective,Overload trip,Medium,Completed,24
+9,Corrective,Overload trip,Medium,Completed,24
+12,Corrective,Overload trip,Medium,Completed,24
+2,Corrective,Motor winding,Medium,Completed,24
+20,Preventive,Scheduled PM,Medium,Completed,24
+7,Corrective,Overload trip,Medium,Completed,23
+10,Corrective,Motor winding,Medium,Completed,23
+10,Corrective,VFD fault,Medium,Completed,23
+13,Corrective,VFD fault,Medium,Completed,23
+11,Corrective,VFD fault,Medium,Completed,23
+1,Corrective,VFD fault,Medium,Completed,23
+25,Corrective,Motor winding,Medium,Completed,23
+25,Corrective,General fault,Medium,Completed,22
+26,Corrective,Overload trip,Medium,Completed,22
+1,Corrective,General fault,Medium,Completed,22
+21,Corrective,Overload trip,Medium,Completed,22
+19,Corrective,General fault,Medium,Completed,22
+16,Corrective,Motor winding,Medium,Completed,22
+11,Corrective,General fault,Medium,Completed,21
+20,Corrective,Overload trip,Medium,Completed,21
+23,Corrective,General fault,Medium,Completed,21
+18,Corrective,General fault,Medium,Completed,21
+9,Corrective,Firmware,Medium,Completed,21
+11,Corrective,Motor winding,Medium,Completed,21
+21,Corrective,VFD fault,Medium,Completed,20
+13,Corrective,Motor winding,Medium,Completed,20
+5,Corrective,General fault,Medium,Completed,20
+23,Corrective,Motor winding,Medium,Completed,20
+18,Corrective,VFD fault,Medium,Completed,19
+24,Corrective,VFD fault,Medium,Completed,19
+16,Corrective,Overload trip,Medium,Completed,19
+19,Preventive,Scheduled PM,Medium,Completed,19
+5,Corrective,Overload trip,Medium,Completed,18
+17,Corrective,Overload trip,Medium,Completed,18
+7,Corrective,General fault,Medium,Completed,18
+18,Corrective,Motor winding,Medium,Completed,18
+10,Corrective,General fault,Medium,Completed,18
+10,Corrective,Overload trip,Medium,Completed,18
+16,Corrective,General fault,Medium,Completed,18
+23,Corrective,VFD fault,Medium,Completed,18
+17,Preventive,Scheduled PM,Medium,Completed,18
+14,Corrective,HMI freeze,Medium,Completed,17
+13,Corrective,General fault,Medium,Completed,17
+9,Corrective,HMI freeze,Medium,Completed,17
+25,Corrective,VFD fault,Medium,Completed,17
+7,Corrective,VFD fault,Medium,Completed,17
+14,Corrective,PLC comms,Medium,Completed,17
+24,Corrective,Motor winding,Medium,Completed,16
+7,Corrective,Motor winding,Medium,Completed,16
+13,Corrective,Overload trip,Medium,Completed,16
+13,Preventive,Scheduled PM,Medium,Completed,16
+15,Preventive,Scheduled PM,Medium,Completed,16
+24,Corrective,General fault,Medium,Completed,16
+16,Preventive,Scheduled PM,Medium,Completed,16
+22,Corrective,VFD fault,Medium,Completed,16
+10,Corrective,PLC comms,Medium,Completed,16
+12,Corrective,General fault,Medium,Completed,16
+4,Preventive,Scheduled PM,Medium,Completed,15
+19,Corrective,Firmware,Medium,Completed,15
+22,Corrective,Overload trip,Medium,Completed,15
+26,Corrective,General fault,Medium,Completed,15
+21,Corrective,Motor winding,Medium,Completed,15
+26,Corrective,VFD fault,Medium,Completed,14
+4,Corrective,HMI freeze,Medium,Completed,14
+14,Corrective,Firmware,Medium,Completed,14
+26,Corrective,Motor winding,Medium,Completed,14
+21,Corrective,General fault,Medium,Completed,14
+20,Corrective,PLC comms,Medium,Completed,14
+12,Corrective,HMI freeze,Medium,Completed,14
+3,Corrective,Firmware,Medium,Completed,14
+23,Preventive,Scheduled PM,Medium,Completed,14
+4,Corrective,Firmware,Medium,Completed,14
+24,Corrective,Overload trip,Medium,Completed,14
+3,Corrective,HMI freeze,Medium,Completed,14
+1,Preventive,Scheduled PM,Medium,Completed,13
+7,Preventive,Scheduled PM,Medium,Completed,13
+8,Corrective,HMI freeze,Medium,Completed,13
+6,Preventive,Scheduled PM,Medium,Completed,13
+22,Preventive,Scheduled PM,Medium,Completed,13
+10,Preventive,Scheduled PM,Medium,Completed,13
+11,Preventive,Scheduled PM,Medium,Completed,13
+2,Preventive,Scheduled PM,Medium,Completed,13
+14,Preventive,Scheduled PM,Medium,Completed,13
+1,Corrective,Firmware,Medium,Completed,13
+15,Corrective,Firmware,Medium,Completed,12
+12,Preventive,Scheduled PM,Medium,Completed,12
+19,Corrective,HMI freeze,Medium,Completed,12
+12,Corrective,Firmware,Medium,Completed,12
+17,Corrective,Firmware,Medium,Completed,12
+18,Preventive,Scheduled PM,Medium,Completed,12
+21,Preventive,Scheduled PM,Medium,Completed,12
+5,Preventive,Scheduled PM,Medium,Completed,12
+8,Corrective,PLC comms,Medium,Completed,12
+20,Corrective,Firmware,Medium,Completed,12
+6,Corrective,HMI freeze,Medium,Completed,12
+5,Corrective,PLC comms,Medium,Completed,12
+4,Corrective,PLC comms,Medium,Completed,12
+3,Corrective,PLC comms,Medium,Completed,12
+2,Corrective,Firmware,Medium,Completed,12
+25,Preventive,Scheduled PM,Medium,Completed,12
+23,Corrective,Overload trip,Medium,Completed,11
+24,Corrective,Firmware,Medium,Completed,11
+11,Corrective,HMI freeze,Medium,Completed,11
+24,Corrective,HMI freeze,Medium,Completed,11
+2,Corrective,HMI freeze,Medium,Completed,11
+2,Corrective,PLC comms,Medium,Completed,11
+15,Corrective,PLC comms,Medium,Completed,11
+15,Corrective,HMI freeze,Medium,Completed,11
+26,Preventive,Scheduled PM,Medium,Completed,11
+1,Corrective,PLC comms,Medium,Completed,11
+8,Corrective,Firmware,Medium,Completed,10
+9,Corrective,PLC comms,Medium,Completed,10
+7,Corrective,Firmware,Medium,Completed,10
+24,Preventive,Scheduled PM,Medium,Completed,10
+3,Preventive,Scheduled PM,Medium,Completed,10
+19,Corrective,PLC comms,Medium,Completed,10
+16,Corrective,PLC comms,Medium,Completed,9
+13,Corrective,PLC comms,Medium,Completed,9
+16,Corrective,Firmware,Medium,Completed,9
+8,Preventive,Scheduled PM,Medium,Completed,9
+5,Corrective,Firmware,Medium,Completed,9
+5,Corrective,HMI freeze,Medium,Completed,9
+9,Preventive,Scheduled PM,Medium,Completed,9
+11,Corrective,Firmware,Medium,Completed,8
+18,Corrective,HMI freeze,Medium,Completed,8
+10,Corrective,Firmware,Medium,Completed,8
+20,Corrective,HMI freeze,Medium,Completed,8
+4,Corrective,Hydraulic leak,High,Completed,8
+22,Corrective,HMI freeze,Medium,Completed,8
+22,Corrective,Firmware,Medium,Completed,8
+25,Corrective,Firmware,Medium,Completed,8
+22,Corrective,PLC comms,Medium,Completed,8
+25,Corrective,PLC comms,Medium,Completed,7
+6,Corrective,Firmware,Medium,Completed,7
+21,Corrective,PLC comms,Medium,Completed,7
+4,Corrective,Belt/chain break,High,Completed,7
+10,Corrective,HMI freeze,Medium,Completed,7
+13,Corrective,Firmware,Medium,Completed,7
+11,Corrective,PLC comms,Medium,Completed,7
+10,Corrective,Chiller compressor,High,Completed,7
+17,Corrective,HMI freeze,Medium,Completed,6
+18,Corrective,PLC comms,Medium,Completed,6
+16,Corrective,HMI freeze,Medium,Completed,6
+12,Corrective,PLC comms,Medium,Completed,6
+26,Corrective,HMI freeze,Medium,Completed,6
+1,Corrective,HMI freeze,Medium,Completed,6
+16,Corrective,Hydraulic leak,High,Completed,6
+26,Corrective,Firmware,Medium,Completed,6
+21,Corrective,HMI freeze,Medium,Completed,6
+23,Corrective,PLC comms,Medium,Completed,6
+19,Preventive,,Medium,Skipped,5
+9,Corrective,Hydraulic leak,High,Completed,5
+9,Corrective,Gearbox,High,Completed,5
+7,Corrective,HMI freeze,Medium,Completed,5
+4,Corrective,Pneumatic cylinder,High,Completed,5
+6,Corrective,PLC comms,Medium,Completed,5
+13,Corrective,HMI freeze,Medium,Completed,5
+17,Corrective,PLC comms,Medium,Completed,5
+11,Corrective,Belt/chain break,High,Completed,5
+25,Corrective,Bearing failure,High,Completed,4
+4,Corrective,Gearbox,High,Completed,4
+22,Preventive,,Medium,Skipped,4
+20,Preventive,,Medium,Skipped,4
+2,Corrective,Hydraulic leak,High,Completed,4
+2,Corrective,Gearbox,High,Completed,4
+24,Corrective,PLC comms,Medium,Completed,4
+23,Corrective,HMI freeze,Medium,Completed,4
+18,Corrective,Firmware,Medium,Completed,4
+10,Corrective,Cooling pump,High,Completed,4
+12,Corrective,Pneumatic cylinder,High,Completed,4
+16,Corrective,Belt/chain break,High,Completed,4
+7,Corrective,PLC comms,Medium,Completed,4
+21,Corrective,Firmware,Medium,Completed,4
+20,Corrective,Pneumatic cylinder,High,Completed,4
+15,Corrective,Pneumatic cylinder,High,Completed,4
+17,Corrective,General fault,High,Completed,3
+19,Corrective,Gearbox,High,Completed,3
+19,Corrective,Bearing failure,High,Completed,3
+15,Corrective,General fault,High,Completed,3
+12,Corrective,General fault,High,Completed,3
+26,Corrective,PLC comms,Medium,Completed,3
+16,Corrective,General fault,High,Completed,3
+12,Corrective,Hydraulic leak,High,Completed,3
+11,Corrective,Gearbox,High,Completed,3
+12,Corrective,Belt/chain break,High,Completed,3
+4,Corrective,Shaft misalignment,High,Completed,3
+24,Corrective,Bearing failure,High,Completed,3
+26,Corrective,Pneumatic cylinder,High,Completed,3
+14,Preventive,,Medium,Skipped,3
+1,Corrective,Shaft misalignment,High,Completed,3
+8,Corrective,Shaft misalignment,High,Completed,3
+8,Corrective,Hydraulic leak,High,Completed,3
+21,Corrective,Pneumatic cylinder,High,Completed,3
+25,Corrective,HMI freeze,Medium,Completed,3
+2,Corrective,Bearing failure,High,Completed,3
+23,Corrective,Gearbox,High,Completed,3
+23,Corrective,Firmware,Medium,Completed,3
+22,Corrective,Gearbox,High,Completed,3
+2,Preventive,,Medium,Skipped,3
+19,Corrective,Shaft misalignment,High,Completed,2
+21,Corrective,Bearing failure,High,Completed,2
+2,Corrective,Belt/chain break,High,Completed,2
+3,Corrective,Bearing failure,High,Completed,2
+8,Corrective,Pneumatic cylinder,High,Completed,2
+5,Corrective,Gearbox,High,Completed,2
+3,Corrective,Belt/chain break,High,Completed,2
+1,Preventive,,Medium,Skipped,2
+8,Corrective,Bearing failure,High,Completed,2
+22,Corrective,Bearing failure,High,Completed,2
+21,Corrective,Belt/chain break,High,Completed,2
+5,Corrective,Shaft misalignment,High,Completed,2
+24,Corrective,Gearbox,High,Completed,2
+24,Corrective,Pneumatic cylinder,High,Completed,2
+25,Corrective,Hydraulic leak,High,Completed,2
+25,Corrective,Shaft misalignment,High,Completed,2
+25,Preventive,,Medium,Skipped,2
+23,Corrective,Pneumatic cylinder,High,Completed,2
+24,Corrective,Belt/chain break,High,Completed,2
+5,Corrective,Hydraulic leak,High,Completed,2
+23,Corrective,Shaft misalignment,High,Completed,2
+7,Corrective,Hydraulic leak,High,Completed,2
+20,Corrective,Seaming roll wear,Medium,Completed,2
+16,Corrective,Bearing failure,High,Completed,2
+12,Preventive,,Medium,Skipped,2
+14,Corrective,Shaft misalignment,High,Completed,2
+14,Corrective,Gearbox,High,Completed,2
+14,Corrective,Hydraulic leak,High,Completed,2
+14,Corrective,General fault,High,Completed,2
+18,Preventive,,Medium,Skipped,2
+10,Corrective,Hydraulic leak,High,Completed,2
+17,Corrective,Hydraulic leak,High,Completed,2
+11,Preventive,,Medium,Skipped,2
+17,Corrective,Bearing failure,High,Completed,2
+12,Corrective,Bearing failure,High,Completed,2
+1,Corrective,Hydraulic leak,High,Completed,2
+13,Corrective,Hydraulic leak,High,Completed,2
+15,Corrective,Shaft misalignment,High,Completed,2
+14,Corrective,Belt/chain break,High,Completed,2
+16,Preventive,,Medium,Skipped,2
+13,Corrective,Bearing failure,High,Completed,2
+13,Corrective,General fault,High,Completed,2
+17,Corrective,Gearbox,High,Completed,2
+6,Corrective,Bearing failure,High,Completed,2
+5,Corrective,Pneumatic cylinder,High,Completed,2
+5,Preventive,,Medium,Skipped,2
+1,Corrective,Pneumatic cylinder,High,Completed,1
+26,Corrective,Hydraulic leak,High,Completed,1
+15,Corrective,Bearing failure,High,Completed,1
+26,Preventive,,Medium,Skipped,1
+14,Corrective,Pneumatic cylinder,High,Completed,1
+15,Corrective,Hydraulic leak,High,Completed,1
+14,Corrective,Bearing failure,High,Completed,1
+13,Corrective,Shaft misalignment,High,Completed,1
+13,Preventive,,Medium,Skipped,1
+19,Corrective,Hydraulic leak,High,Completed,1
+19,Corrective,General fault,High,Completed,1
+19,Corrective,Belt/chain break,High,Completed,1
+10,Corrective,Belt/chain break,High,Completed,1
+10,Corrective,Bearing failure,High,Completed,1
+9,Preventive,,Medium,Skipped,1
+9,Corrective,Shaft misalignment,High,Completed,1
+11,Corrective,Pneumatic cylinder,High,Completed,1
+18,Corrective,Belt/chain break,High,Completed,1
+10,Corrective,Pneumatic cylinder,High,Completed,1
+11,Corrective,Shaft misalignment,High,Completed,1
+10,Corrective,General fault,High,Completed,1
+18,Corrective,General fault,High,Completed,1
+18,Corrective,Gearbox,High,Completed,1
+18,Corrective,Shaft misalignment,High,Completed,1
+9,Corrective,Pneumatic cylinder,High,Completed,1
+17,Corrective,Pneumatic cylinder,High,Completed,1
+18,Corrective,Bearing failure,High,Completed,1
+12,Corrective,Shaft misalignment,High,Completed,1
+12,Corrective,Gearbox,High,Completed,1
+17,Preventive,,Medium,Skipped,1
+11,Corrective,General fault,High,Completed,1
+1,Corrective,Belt/chain break,High,Completed,1
+1,Corrective,General fault,High,Completed,1
+20,Corrective,Hydraulic leak,High,Completed,1
+8,Corrective,Gearbox,High,Completed,1
+20,Corrective,Bearing failure,High,Completed,1
+20,Corrective,Chuck wear,High,Completed,1
+9,Corrective,General fault,High,Completed,1
+9,Corrective,Belt/chain break,High,Completed,1
+9,Corrective,Bearing failure,High,Completed,1
+19,Corrective,Pneumatic cylinder,High,Completed,1
+6,Corrective,General fault,High,Completed,1
+6,Corrective,Belt/chain break,High,Completed,1
+22,Corrective,Hydraulic leak,High,Completed,1
+22,Corrective,Pneumatic cylinder,High,Completed,1
+22,Corrective,General fault,High,Completed,1
+6,Corrective,Shaft misalignment,High,Completed,1
+21,Corrective,General fault,High,Completed,1
+21,Preventive,,Medium,Skipped,1
+8,Corrective,Belt/chain break,High,Completed,1
+7,Corrective,General fault,High,Completed,1
+6,Corrective,Pneumatic cylinder,High,Completed,1
+6,Corrective,Hydraulic leak,High,Completed,1
+20,Corrective,Seaming roll wear,High,Completed,1
+20,Corrective,Shaft misalignment,High,Completed,1
+7,Corrective,Shaft misalignment,High,Completed,1
+7,Preventive,,Medium,Skipped,1
+8,Corrective,General fault,High,Completed,1
+4,Corrective,General fault,High,Completed,1
+23,Preventive,,Medium,Skipped,1
+23,Corrective,Hydraulic leak,High,Completed,1
+5,Corrective,Belt/chain break,High,Completed,1
+5,Corrective,Bearing failure,High,Completed,1
+4,Preventive,,Medium,Skipped,1
+5,Corrective,General fault,High,Completed,1
+23,Corrective,Belt/chain break,High,Completed,1
+23,Corrective,Bearing failure,High,Completed,1
+22,Corrective,Shaft misalignment,High,Completed,1
+4,Corrective,Bearing failure,High,Completed,1
+3,Corrective,Gearbox,High,Completed,1
+3,Corrective,Hydraulic leak,High,Completed,1
+2,Corrective,General fault,High,Completed,1
+3,Corrective,General fault,High,Completed,1

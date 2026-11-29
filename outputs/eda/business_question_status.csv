@@ -1,0 +1,11 @@
+question_no,business_question,measures,assessment
+1,Overall factory production performance,OEE and production output,Answered from fact_production
+2,OEE of each machine,Machine OEE components,Answered from fact_production
+3,Machines with highest downtime,Downtime minutes by machine,Answered; fact_downtime source
+4,Main causes of production downtime,Pareto and unplanned share,Answered; missing reason classifications disclosed
+5,Products and machines with highest scrap rates,Scrap and defect rates,Answered from production totals
+6,Shifts with lowest production efficiency,OEE by shift,Answered from pooled totals
+7,Factors associated with higher defect rates,"Batch, supplier, operator and sensor comparisons",Exploratory association; not causal
+8,Estimated financial losses from downtime and scrap,COPQ and downtime cost,Partially estimated; missing and zero cost/price coverage disclosed
+9,Maintenance patterns and breakdowns,MTBF and MTTR,Answered with repair-time coverage limitation
+10,Actions to improve production efficiency,Evidence from findings,Requires interpretation of results below
