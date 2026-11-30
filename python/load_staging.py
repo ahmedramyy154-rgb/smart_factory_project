@@ -5,11 +5,16 @@ Loads every raw CSV from data/ into staging.stg_<file name>, as text.
 
 Run 01_create_staging.sql first, then:
 cd python && python load_staging.py
+
+Each table is truncated and loaded in batches of 1000 rows.
+If the connection drops in the middle of a table, that table is
+truncated and loaded again (up to 3 attempts).
 """
 
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -49,6 +54,9 @@ EXPECTED = [
     "sensor_readings_raw",
 ]
 
+CHUNK_SIZE = 1000
+MAX_ATTEMPTS = 3
+
 
 # Map table name to CSV path
 # Ignores numeric prefixes like 1793_dim_line.csv
@@ -87,7 +95,7 @@ for name in EXPECTED:
     df["_source_file"] = found[name].name
 
     # Check database columns
-    with engine.begin() as conn:
+    with engine.connect() as conn:
 
         db_cols = [
             row[0]
@@ -103,30 +111,49 @@ for name in EXPECTED:
             )
         ]
 
-        # Compare CSV columns with SQL table columns
-        if db_cols != list(df.columns):
+    # Compare CSV columns with SQL table columns
+    if db_cols != list(df.columns):
 
-            print(f"{name}: COLUMN MISMATCH")
-            print(f"  csv: {list(df.columns)}")
-            print(f"  db : {db_cols}")
+        print(f"{name}: COLUMN MISMATCH")
+        print(f"  csv: {list(df.columns)}")
+        print(f"  db : {db_cols}")
 
-            failed += 1
-            continue
+        failed += 1
+        continue
 
-        # Clear previous data before loading
-        conn.execute(
-            text(f"TRUNCATE TABLE staging.[{table}]")
-        )
+    # Clear previous data and insert in batches (retry if the connection drops)
+    loaded = False
 
-    # Insert data into SQL Server in batches
-    df.to_sql(
-        table,
-        engine,
-        schema="staging",
-        if_exists="append",
-        index=False,
-        chunksize=5000
-    )
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+
+        try:
+            with engine.begin() as conn:
+                conn.execute(
+                    text(f"TRUNCATE TABLE staging.[{table}]")
+                )
+
+            df.to_sql(
+                table,
+                engine,
+                schema="staging",
+                if_exists="append",
+                index=False,
+                chunksize=CHUNK_SIZE
+            )
+
+            loaded = True
+            break
+
+        except Exception as exc:
+            print(f"  attempt {attempt} of {MAX_ATTEMPTS} failed: "
+                  f"{type(exc).__name__}: {str(exc)[:300]}")
+            engine.dispose()
+            time.sleep(5)
+
+    if not loaded:
+        print(f"{name}: FAILED after {MAX_ATTEMPTS} attempts")
+        failed += 1
+        continue
 
     # Verify loaded row count
     with engine.connect() as conn:
