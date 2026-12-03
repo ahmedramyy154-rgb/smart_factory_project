@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "0000000000000000000d",
+  "position": {
+    "x": 1300,
+    "y": 555,
+    "z": 13,
+    "height": 260,
+    "width": 600,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_defect_type"
+                    }
+                  },
+                  "Property": "defect_category"
+                }
+              },
+              "queryRef": "dim_defect_type.defect_category",
+              "nativeQueryRef": "defect_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scrap Cost"
+                }
+              },
+              "queryRef": "_Measures.Scrap Cost",
+              "nativeQueryRef": "Scrap Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rework Cost"
+                }
+              },
+              "queryRef": "_Measures.Rework Cost",
+              "nativeQueryRef": "Rework Cost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scrap vs rework cost by defect category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

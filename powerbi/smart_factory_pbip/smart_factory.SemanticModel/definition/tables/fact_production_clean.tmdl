@@ -1,0 +1,128 @@
+table fact_production_clean
+
+	column production_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: production_id
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: date
+
+	column shift_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column machine_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: machine_id
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column operator_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: operator_id
+
+	column batch_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column planned_time_min
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: planned_time_min
+
+	column downtime_min
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: downtime_min
+
+	column run_time_min
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: run_time_min
+
+	column ideal_rate_per_hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ideal_rate_per_hour
+
+	column total_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: total_units
+
+	column good_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: good_units
+
+	column defective_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defective_units
+
+	column scrap_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: scrap_units
+
+	column rework_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rework_units
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column entry_source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: entry_source
+
+	column is_missing_date
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_missing_date
+
+	column is_orphan_batch
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_orphan_batch
+
+	column is_invalid_machine
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_invalid_machine
+
+	column is_orphan_order
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_orphan_order
+
+	column is_impossible
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_impossible
+
+	partition fact_production_clean = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\clean\fact_production_clean.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"production_id", "date", "shift_id", "machine_id", "product_id", "operator_id", "batch_id", "planned_time_min", "downtime_min", "run_time_min", "ideal_rate_per_hour", "total_units", "good_units", "defective_units", "scrap_units", "rework_units", "order_id", "entry_source", "is_missing_date", "is_orphan_batch", "is_invalid_machine", "is_orphan_order", "is_impossible"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"production_id", Int64.Type}, {"date", type date}, {"shift_id", Int64.Type}, {"machine_id", Int64.Type}, {"product_id", Int64.Type}, {"operator_id", Int64.Type}, {"batch_id", type text}, {"planned_time_min", Int64.Type}, {"downtime_min", Int64.Type}, {"run_time_min", Int64.Type}, {"ideal_rate_per_hour", Int64.Type}, {"total_units", Int64.Type}, {"good_units", Int64.Type}, {"defective_units", Int64.Type}, {"scrap_units", Int64.Type}, {"rework_units", Int64.Type}, {"order_id", type text}, {"entry_source", type text}, {"is_missing_date", type logical}, {"is_orphan_batch", type logical}, {"is_invalid_machine", type logical}, {"is_orphan_order", type logical}, {"is_impossible", type logical}})
+			in
+			    Typed

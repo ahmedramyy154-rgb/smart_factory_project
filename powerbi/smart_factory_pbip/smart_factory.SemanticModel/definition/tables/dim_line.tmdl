@@ -1,0 +1,32 @@
+table dim_line
+
+	column line_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column line_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: line_name
+
+	column product_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column building
+		dataType: string
+		summarizeBy: none
+		sourceColumn: building
+
+	partition dim_line = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_line.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"line_id", "line_name", "product_category", "building"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"line_id", type text}, {"line_name", type text}, {"product_category", type text}, {"building", type text}})
+			in
+			    Typed

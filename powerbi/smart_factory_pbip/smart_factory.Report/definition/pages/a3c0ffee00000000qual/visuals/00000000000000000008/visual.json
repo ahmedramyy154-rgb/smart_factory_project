@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "00000000000000000008",
+  "position": {
+    "x": 1430,
+    "y": 110,
+    "z": 8,
+    "height": 105,
+    "width": 450,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "COPQ per 1000 Units"
+                }
+              },
+              "queryRef": "_Measures.COPQ per 1000 Units",
+              "nativeQueryRef": "COPQ per 1000 Units"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'COPQ per 1,000 units'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

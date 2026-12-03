@@ -1,0 +1,148 @@
+table _Measures
+
+	measure 'Planned Min' = ```
+			CALCULATE ( SUM ( fact_production_clean[planned_time_min] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Run Min' = ```
+			CALCULATE ( SUM ( fact_production_clean[run_time_min] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Downtime Min' = ```
+			CALCULATE ( SUM ( fact_production_clean[downtime_min] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Ideal Min' = ```
+			SUMX ( FILTER ( fact_production_clean, fact_production_clean[is_impossible] = FALSE () ), DIVIDE ( fact_production_clean[total_units], fact_production_clean[ideal_rate_per_hour] ) * 60 )
+			```
+		formatString: #,0
+
+	measure 'Units Total' = ```
+			CALCULATE ( SUM ( fact_production_clean[total_units] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Units Good' = ```
+			CALCULATE ( SUM ( fact_production_clean[good_units] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Scrap Units' = ```
+			CALCULATE ( SUM ( fact_production_clean[scrap_units] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Rework Units' = ```
+			CALCULATE ( SUM ( fact_production_clean[rework_units] ), fact_production_clean[is_impossible] = FALSE () )
+			```
+		formatString: #,0
+
+	measure 'Availability' = ```
+			DIVIDE ( [Run Min], [Planned Min] )
+			```
+		formatString: 0.0%
+
+	measure 'Performance' = ```
+			DIVIDE ( [Ideal Min], [Run Min] )
+			```
+		formatString: 0.0%
+
+	measure 'Quality' = ```
+			DIVIDE ( [Units Good], [Units Total] )
+			```
+		formatString: 0.0%
+
+	measure 'OEE' = ```
+			[Availability] * [Performance] * [Quality]
+			```
+		formatString: 0.0%
+
+	measure 'OEE Target' = ```
+			0.85
+			```
+		formatString: 0.0%
+
+	measure 'OEE Gap vs Target' = ```
+			[OEE] - [OEE Target]
+			```
+		formatString: 0.0%
+
+	measure 'Downtime %' = ```
+			DIVIDE ( [Downtime Min], [Planned Min] )
+			```
+		formatString: 0.0%
+
+	measure 'Scrap Rate' = ```
+			DIVIDE ( [Scrap Units], [Units Total] )
+			```
+		formatString: 0.00%
+
+	measure 'Rework Rate' = ```
+			DIVIDE ( [Rework Units], [Units Total] )
+			```
+		formatString: 0.00%
+
+	measure 'Defect Qty' = ```
+			CALCULATE ( SUM ( fact_defects_clean[quantity] ), fact_defects_clean[is_valid_record] = TRUE () )
+			```
+		formatString: #,0
+
+	measure 'COPQ' = ```
+			CALCULATE ( SUM ( fact_defects_clean[cost_lost] ), fact_defects_clean[is_valid_record] = TRUE () )
+			```
+		formatString: #,0.00
+
+	measure 'Scrap Cost' = ```
+			CALCULATE ( [COPQ], fact_defects_clean[disposition] = "Scrap" )
+			```
+		formatString: #,0.00
+
+	measure 'Rework Cost' = ```
+			CALCULATE ( [COPQ], fact_defects_clean[disposition] = "Rework" )
+			```
+		formatString: #,0.00
+
+	measure 'COPQ per 1000 Units' = ```
+			DIVIDE ( [COPQ], [Units Total] ) * 1000
+			```
+		formatString: 0.00
+
+	measure 'Avg Cost per Defect Unit' = ```
+			DIVIDE ( [COPQ], [Defect Qty] )
+			```
+		formatString: 0.000
+
+	measure 'COPQ Cumulative %' = ```
+			VAR _cur = [COPQ]
+			VAR _all = ALLSELECTED ( dim_defect_type[defect_name] )
+			RETURN DIVIDE ( SUMX ( FILTER ( _all, [COPQ] >= _cur ), [COPQ] ), SUMX ( _all, [COPQ] ) )
+			```
+		formatString: 0%
+
+	measure 'Top Defect Type' = ```
+			MAXX ( TOPN ( 1, ALLSELECTED ( dim_defect_type[defect_name] ), [COPQ], DESC ), dim_defect_type[defect_name] )
+			```
+
+	measure 'Top Defect Share' = ```
+			VAR _t = [Top Defect Type]
+			RETURN DIVIDE ( CALCULATE ( [COPQ], KEEPFILTERS ( dim_defect_type[defect_name] = _t ) ), [COPQ] )
+			```
+		formatString: 0%
+
+	measure 'Quality Title' = ```
+			[Top Defect Type] & " is " & FORMAT ( [Top Defect Share], "0%" ) & " of defect cost"
+			```
+
+	column 'Hide me'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Hide me
+
+	partition _Measures = m
+		mode: import
+		source =
+				#table(type table [#"Hide me" = Int64.Type], {{1}})

@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\original store\smart_factory_project\data" meta [IsParameterQuery=true, IsParameterQueryRequired=true, Type="Text"]
+	lineageTag: 6f0c1c0e-0000-4000-8000-000000000001
+
+	annotation PBI_ResultType = Text

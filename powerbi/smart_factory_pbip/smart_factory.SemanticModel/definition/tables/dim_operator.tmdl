@@ -1,0 +1,65 @@
+table dim_operator
+
+	column operator_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: operator_id
+
+	column operator_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operator_name
+
+	column line_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column shift_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: shift_id
+
+	column prior_experience_years
+		dataType: double
+		summarizeBy: none
+		sourceColumn: prior_experience_years
+
+	column is_certified
+		dataType: string
+		summarizeBy: none
+		sourceColumn: is_certified
+
+	column 'Experience Band' = ```
+			SWITCH ( TRUE (), ISBLANK ( dim_operator[prior_experience_years] ), "Unknown", dim_operator[prior_experience_years] < 1, "0-1 yr", dim_operator[prior_experience_years] < 3, "1-3 yrs", dim_operator[prior_experience_years] < 6, "3-6 yrs", "6+ yrs" )
+			```
+		dataType: string
+		isDataTypeInferred
+		summarizeBy: none
+		sortByColumn: 'Experience Band Sort'
+
+	column 'Experience Band Sort' = ```
+			SWITCH ( TRUE (), ISBLANK ( dim_operator[prior_experience_years] ), 5, dim_operator[prior_experience_years] < 1, 1, dim_operator[prior_experience_years] < 3, 2, dim_operator[prior_experience_years] < 6, 3, 4 )
+			```
+		dataType: int64
+		isDataTypeInferred
+		summarizeBy: none
+
+	column 'Certified (clean)' = ```
+			SWITCH ( TRUE (), dim_operator[is_certified] IN { "True", "Yes", "Y", "certified", "1" }, "Certified", dim_operator[is_certified] IN { "False", "No", "0" }, "Not certified", "Unknown" )
+			```
+		dataType: string
+		isDataTypeInferred
+		summarizeBy: none
+
+	partition dim_operator = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_operator.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"operator_id", "operator_name", "line_id", "shift_id", "prior_experience_years", "is_certified"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"operator_id", Int64.Type}, {"operator_name", type text}, {"line_id", type text}, {"shift_id", Int64.Type}, {"prior_experience_years", type number}, {"is_certified", type text}}),
+			    Dedup = Table.Distinct(Typed, {"operator_id"})
+			in
+			    Dedup

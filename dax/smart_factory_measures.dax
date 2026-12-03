@@ -1,0 +1,153 @@
+// =====================================================================
+// Smart Factory OEE & Scrap  -  DAX for smart_f_project.pbix
+// Tasks #24 (core OEE measures) and #32 (Page 3 quality measures)
+// Written for the REAL column names in your model (fact_production_clean, ...).
+// HOW TO USE: Modeling > New table / New measure / New column, paste ONE block at a time.
+// RULE: never average percentages - every ratio below is SUM / SUM.
+// RULE: rows flagged is_impossible (477 rows) are excluded from KPIs, not deleted.
+// =====================================================================
+
+
+// ---------- 0. Home table for measures (new TABLE) ----------
+_Measures = DATATABLE ( "Hide me", INTEGER, { { 1 } } )
+// then hide the "Hide me" column. Put every measure below in _Measures.
+
+
+// ---------- 1. Additive building blocks (new MEASURES) ----------
+Planned Min =
+CALCULATE ( SUM ( fact_production_clean[planned_time_min] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+Run Min =
+CALCULATE ( SUM ( fact_production_clean[run_time_min] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+Downtime Min =
+CALCULATE ( SUM ( fact_production_clean[downtime_min] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+// Ideal minutes = time the units SHOULD have taken at the machine's ideal rate.
+// The ideal rate differs by row, so it must be computed row by row (SUMX), then summed.
+Ideal Min =
+SUMX (
+    FILTER ( fact_production_clean, fact_production_clean[is_impossible] = FALSE () ),
+    DIVIDE ( fact_production_clean[total_units], fact_production_clean[ideal_rate_per_hour] ) * 60
+)
+
+Units Total =
+CALCULATE ( SUM ( fact_production_clean[total_units] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+Units Good =
+CALCULATE ( SUM ( fact_production_clean[good_units] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+Scrap Units =
+CALCULATE ( SUM ( fact_production_clean[scrap_units] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+Rework Units =
+CALCULATE ( SUM ( fact_production_clean[rework_units] ),
+            fact_production_clean[is_impossible] = FALSE () )
+
+
+// ---------- 2. OEE = Availability x Performance x Quality ----------
+Availability = DIVIDE ( [Run Min], [Planned Min] )
+Performance  = DIVIDE ( [Ideal Min], [Run Min] )
+Quality      = DIVIDE ( [Units Good], [Units Total] )
+OEE          = [Availability] * [Performance] * [Quality]
+
+OEE Target   = 0.85                 // CHANGE ME: confirm with the Domain Lead
+OEE Gap vs Target = [OEE] - [OEE Target]
+Downtime %   = DIVIDE ( [Downtime Min], [Planned Min] )
+
+
+// ---------- 3. Scrap / rework rates (production side) ----------
+Scrap Rate   = DIVIDE ( [Scrap Units],   [Units Total] )
+Rework Rate  = DIVIDE ( [Rework Units],  [Units Total] )
+
+
+// ---------- 4. Defects & COPQ (defects side, valid records only) ----------
+// is_valid_record = TRUE removes rows with invalid FK / quantity / missing cost.
+// Filters from shift, date, operator, batch/supplier reach the defects through
+// fact_production_clean (relationship fact_defects_clean -> fact_production_clean).
+Defect Qty =
+CALCULATE ( SUM ( fact_defects_clean[quantity] ),
+            fact_defects_clean[is_valid_record] = TRUE () )
+
+COPQ =
+CALCULATE ( SUM ( fact_defects_clean[cost_lost] ),
+            fact_defects_clean[is_valid_record] = TRUE () )
+
+Scrap Cost =
+CALCULATE ( [COPQ], fact_defects_clean[disposition] = "Scrap" )
+
+Rework Cost =
+CALCULATE ( [COPQ], fact_defects_clean[disposition] = "Rework" )
+
+// No sales value exists in the data, so "COPQ % Sales" from the guide is replaced by:
+COPQ per 1000 Units = DIVIDE ( [COPQ], [Units Total] ) * 1000
+
+Avg Cost per Defect Unit = DIVIDE ( [COPQ], [Defect Qty] )
+
+
+// ---------- 5. Pareto helpers ----------
+// Cumulative % of cost, ranked from biggest defect to smallest. Use as the LINE on a
+// "Line and clustered column" visual (X = dim_defect_type[defect_name], column = [COPQ]).
+// Sort the visual by [COPQ] descending.
+COPQ Cumulative % =
+VAR _cur = [COPQ]
+VAR _all = ALLSELECTED ( dim_defect_type[defect_name] )
+RETURN
+    DIVIDE (
+        SUMX ( FILTER ( _all, [COPQ] >= _cur ), [COPQ] ),
+        SUMX ( _all, [COPQ] )
+    )
+
+Top Defect Type =
+MAXX ( TOPN ( 1, ALLSELECTED ( dim_defect_type[defect_name] ), [COPQ], DESC ),
+       dim_defect_type[defect_name] )
+
+Top Defect Share =
+VAR _t = [Top Defect Type]
+RETURN DIVIDE ( CALCULATE ( [COPQ], KEEPFILTERS ( dim_defect_type[defect_name] = _t ) ), [COPQ] )
+
+// Message-style chart title: bind to a visual title via fx.
+Quality Title =
+[Top Defect Type] & " is " & FORMAT ( [Top Defect Share], "0%" ) & " of defect cost"
+
+
+// =====================================================================
+// CALCULATED COLUMNS (Modeling > New column, select the table first)
+// =====================================================================
+
+// dim_operator  -> experience bands for the root-cause matrix
+Experience Band =
+SWITCH ( TRUE (),
+    ISBLANK ( dim_operator[prior_experience_years] ), "Unknown",
+    dim_operator[prior_experience_years] < 1, "0-1 yr",
+    dim_operator[prior_experience_years] < 3, "1-3 yrs",
+    dim_operator[prior_experience_years] < 6, "3-6 yrs",
+    "6+ yrs" )
+
+Experience Band Sort =
+SWITCH ( [Experience Band], "0-1 yr", 1, "1-3 yrs", 2, "3-6 yrs", 3, "6+ yrs", 4, 5 )
+// then: select Experience Band > Column tools > Sort by column > Experience Band Sort
+
+// dim_operator  -> is_certified has 9 spellings (True/Yes/Y/certified/1/False/No/0/blank)
+Certified (clean) =
+SWITCH ( TRUE (),
+    dim_operator[is_certified] IN { "True", "Yes", "Y", "certified", "1" }, "Certified",
+    dim_operator[is_certified] IN { "False", "No", "0" }, "Not certified",
+    "Unknown" )
+
+// dim_date  -> temperature band (data quartiles are 22 / 27 / 32 C)
+Temp Band =
+SWITCH ( TRUE (),
+    ISBLANK ( dim_date[avg_ambient_temp_c] ), "Unknown",
+    dim_date[avg_ambient_temp_c] < 25, "<25C",
+    dim_date[avg_ambient_temp_c] < 32, "25-32C",
+    "32C+" )
+
+Temp Band Sort =
+SWITCH ( [Temp Band], "<25C", 1, "25-32C", 2, "32C+", 3, 4 )

@@ -1,0 +1,85 @@
+table fact_production_orders_clean
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column line_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column product_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column planned_start_date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: planned_start_date
+
+	column actual_end_date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: actual_end_date
+
+	column due_date
+		dataType: dateTime
+		formatString: Long Date
+		summarizeBy: none
+		sourceColumn: due_date
+
+	column planned_qty
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: planned_qty
+
+	column produced_good_qty
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: produced_good_qty
+
+	column fill_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column priority
+		dataType: string
+		summarizeBy: none
+		sourceColumn: priority
+
+	column customer_channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_channel
+
+	column is_anomalous_order
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_anomalous_order
+
+	column fill_rate_clean
+		dataType: double
+		summarizeBy: none
+		sourceColumn: fill_rate_clean
+
+	partition fact_production_orders_clean = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\clean\fact_production_orders_clean.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"order_id", "line_id", "product_id", "planned_start_date", "actual_end_date", "due_date", "planned_qty", "produced_good_qty", "fill_rate", "status", "priority", "customer_channel", "is_anomalous_order", "fill_rate_clean"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"line_id", type text}, {"product_id", Int64.Type}, {"planned_start_date", type date}, {"actual_end_date", type date}, {"due_date", type date}, {"planned_qty", Int64.Type}, {"produced_good_qty", Int64.Type}, {"fill_rate", type number}, {"status", type text}, {"priority", type text}, {"customer_channel", type text}, {"is_anomalous_order", type logical}, {"fill_rate_clean", type number}})
+			in
+			    Typed

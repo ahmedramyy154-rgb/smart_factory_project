@@ -1,0 +1,62 @@
+table fact_defects_clean
+
+	column defect_record_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defect_record_id
+
+	column production_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: production_id
+
+	column defect_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defect_id
+
+	column quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column disposition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: disposition
+
+	column cost_lost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cost_lost
+
+	column is_invalid_fk
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_invalid_fk
+
+	column is_invalid_qty
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_invalid_qty
+
+	column is_missing_cost
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_missing_cost
+
+	column is_valid_record
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_valid_record
+
+	partition fact_defects_clean = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\clean\fact_defects_clean.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"defect_record_id", "production_id", "defect_id", "quantity", "disposition", "cost_lost", "is_invalid_fk", "is_invalid_qty", "is_missing_cost", "is_valid_record"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"defect_record_id", Int64.Type}, {"production_id", Int64.Type}, {"defect_id", Int64.Type}, {"quantity", Int64.Type}, {"disposition", type text}, {"cost_lost", type number}, {"is_invalid_fk", type logical}, {"is_invalid_qty", type logical}, {"is_missing_cost", type logical}, {"is_valid_record", type logical}})
+			in
+			    Typed

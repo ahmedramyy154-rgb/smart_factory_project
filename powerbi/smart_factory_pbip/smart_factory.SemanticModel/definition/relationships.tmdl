@@ -1,0 +1,46 @@
+relationship f2e72a8c-7829-58f8-8d58-680bfdf61ba8
+	fromColumn: fact_defects_clean.production_id
+	toColumn: fact_production_clean.production_id
+
+relationship f19012a9-75de-523f-8707-e518dc84f296
+	fromColumn: fact_production_clean.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship fbed6240-aa69-5bc8-a256-035870dcf200
+	fromColumn: fact_production_clean.date
+	toColumn: dim_date.date
+
+relationship 9ca629e5-aeaa-5b2a-b320-64f0359de7c8
+	fromColumn: fact_production_clean.operator_id
+	toColumn: dim_operator.operator_id
+
+relationship ea0e2097-444a-5cc2-aae5-c17a691e8309
+	fromColumn: fact_production_clean.batch_id
+	toColumn: dim_material_batch.batch_id
+
+relationship dd5f70b9-20a8-5958-b7a6-4b09e9813551
+	fromColumn: fact_production_clean.order_id
+	toColumn: fact_production_orders_clean.order_id
+
+relationship 390b859a-1637-5f28-bbb1-fdba2a2c232a
+	fromColumn: fact_defects_clean.defect_id
+	toColumn: dim_defect_type.defect_id
+
+relationship cb5192b9-36d6-5f65-b6db-4b1c256fd15f
+	fromColumn: fact_production_orders_clean.line_id
+	toColumn: dim_line.line_id
+
+relationship cd6fae4c-76d7-51b2-8d9b-aaf508b74d11
+	fromColumn: dim_material_batch.supplier_code
+	toColumn: dim_supplier.supplier_code
+
+relationship 1db559bd-d486-587c-82f6-f613add8fa3d
+	isActive: false
+	fromColumn: dim_operator.shift_id
+	toColumn: dim_shift.shift_id
+
+relationship 2d0e9592-108e-5bfd-9391-0da3563304a5
+	isActive: false
+	fromColumn: dim_operator.line_id
+	toColumn: dim_line.line_id
+

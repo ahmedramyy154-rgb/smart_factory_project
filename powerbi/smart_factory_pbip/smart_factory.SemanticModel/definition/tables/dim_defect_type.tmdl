@@ -1,0 +1,32 @@
+table dim_defect_type
+
+	column defect_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defect_id
+
+	column defect_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: defect_name
+
+	column defect_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: defect_category
+
+	column is_reworkable
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_reworkable
+
+	partition dim_defect_type = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_defect_type.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"defect_id", "defect_name", "defect_category", "is_reworkable"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"defect_id", Int64.Type}, {"defect_name", type text}, {"defect_category", type text}, {"is_reworkable", type logical}})
+			in
+			    Typed

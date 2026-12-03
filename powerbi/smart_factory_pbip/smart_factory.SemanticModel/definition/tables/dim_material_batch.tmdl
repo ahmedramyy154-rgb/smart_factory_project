@@ -1,0 +1,33 @@
+table dim_material_batch
+
+	column batch_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column supplier_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_code
+
+	column material_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material_type
+
+	column quality_grade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quality_grade
+
+	partition dim_material_batch = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_material_batch.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"batch_id", "supplier_code", "material_type", "quality_grade"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"batch_id", type text}, {"supplier_code", type text}, {"material_type", type text}, {"quality_grade", type text}}),
+			    Dedup = Table.Distinct(Typed, {"batch_id"})
+			in
+			    Dedup

@@ -1,0 +1,113 @@
+table dim_date
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		isKey
+		summarizeBy: none
+		sourceColumn: date
+
+	column day
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day
+
+	column week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: week
+
+	column month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column weekday_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: weekday_name
+
+	column is_weekend
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_plant_day
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_plant_day
+
+	column is_holiday
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+	column holiday_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	column is_ramadan
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_ramadan
+
+	column season
+		dataType: string
+		summarizeBy: none
+		sourceColumn: season
+
+	column avg_ambient_temp_c
+		dataType: double
+		summarizeBy: none
+		sourceColumn: avg_ambient_temp_c
+
+	column 'Temp Band' = ```
+			SWITCH ( TRUE (), ISBLANK ( dim_date[avg_ambient_temp_c] ), "Unknown", dim_date[avg_ambient_temp_c] < 25, "<25C", dim_date[avg_ambient_temp_c] < 32, "25-32C", "32C+" )
+			```
+		dataType: string
+		isDataTypeInferred
+		summarizeBy: none
+		sortByColumn: 'Temp Band Sort'
+
+	column 'Temp Band Sort' = ```
+			SWITCH ( TRUE (), ISBLANK ( dim_date[avg_ambient_temp_c] ), 4, dim_date[avg_ambient_temp_c] < 25, 1, dim_date[avg_ambient_temp_c] < 32, 2, 3 )
+			```
+		dataType: int64
+		isDataTypeInferred
+		summarizeBy: none
+
+	column 'Year-Month' = ```
+			FORMAT ( dim_date[date], "yyyy-MM" )
+			```
+		dataType: string
+		isDataTypeInferred
+		summarizeBy: none
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_date.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"date", "day", "week", "month", "month_name", "quarter", "year", "weekday_name", "is_weekend", "is_plant_day", "is_holiday", "holiday_name", "is_ramadan", "season", "avg_ambient_temp_c"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"date", type date}, {"day", Int64.Type}, {"week", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"quarter", Int64.Type}, {"year", Int64.Type}, {"weekday_name", type text}, {"is_weekend", type logical}, {"is_plant_day", type logical}, {"is_holiday", type logical}, {"holiday_name", type text}, {"is_ramadan", type logical}, {"season", type text}, {"avg_ambient_temp_c", type number}})
+			in
+			    Typed

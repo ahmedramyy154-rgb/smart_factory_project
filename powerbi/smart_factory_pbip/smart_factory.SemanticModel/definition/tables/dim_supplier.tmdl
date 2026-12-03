@@ -1,0 +1,37 @@
+table dim_supplier
+
+	column supplier_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column supplier_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_code
+
+	column supplier_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	column material_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material_type
+
+	partition dim_supplier = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\original store\smart_factory_project\data\raw\dim_supplier.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Selected = Table.SelectColumns(Promoted, {"supplier_id", "supplier_code", "supplier_name", "country", "material_type"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"supplier_id", Int64.Type}, {"supplier_code", type text}, {"supplier_name", type text}, {"country", type text}, {"material_type", type text}})
+			in
+			    Typed
