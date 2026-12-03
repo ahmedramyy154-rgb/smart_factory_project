@@ -1,0 +1,81 @@
+// =============================================================================
+// Smart Factory v2 - Power BI DAX Measures & DateTable
+// Role: BI Lead (Tasks #20, #24, #32)
+// Rule: Never average percentages. Always sum additive parts, then DIVIDE().
+// =============================================================================
+
+// 1. Calculated Date Table (Modeling > New Table)
+// Mark as Date Table using [Date] column after creating.
+DateTable =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 6, 30 ) ),
+    "Year", YEAR ( [Date] ),
+    "Month No", MONTH ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+    "Week No", WEEKNUM ( [Date], 2 ),
+    "Weekday", FORMAT ( [Date], "ddd" )
+)
+
+// =============================================================================
+// 2. _Measures Table (Modeling > New Table: _Measures = { BLANK() })
+// Hide the dummy column after adding your first measure.
+// =============================================================================
+
+// --- Core OEE Additive Base Measures (from gold.v_oee_machine_day) ---
+Planned Min =
+SUM ( gold_v_oee_machine_day[planned_min] )
+
+Downtime Min =
+SUM ( gold_v_oee_machine_day[downtime_min] )
+
+Run Min =
+[Planned Min] - [Downtime Min]
+
+Ideal Units =
+SUM ( gold_v_oee_machine_day[ideal_units] )
+
+Units Total =
+SUM ( gold_v_oee_machine_day[units_total] )
+
+Units Good =
+SUM ( gold_v_oee_machine_day[units_good] )
+
+// --- Core OEE Ratio Measures (Task #24) ---
+Availability =
+DIVIDE ( [Run Min], [Planned Min] )
+
+Performance =
+DIVIDE ( [Units Total], [Ideal Units] )
+
+Quality =
+DIVIDE ( [Units Good], [Units Total] )
+
+OEE =
+[Availability] * [Performance] * [Quality]
+
+OEE Target =
+0.85
+
+// --- Scrap & Quality Measures (Task #32 - Page 3) ---
+Scrap Units =
+[Units Total] - [Units Good]
+
+Scrap Rate =
+DIVIDE ( [Scrap Units], [Units Total] )
+
+Defect Qty =
+SUM ( gold_v_defects_by_type[defect_qty] )
+
+COPQ =
+SUM ( gold_v_copq[copq_total] )
+
+Scrap Cost =
+SUM ( gold_v_copq[scrap_cost] )
+
+Rework Cost =
+SUM ( gold_v_copq[rework_cost] )
+
+Rework Share of COPQ =
+DIVIDE ( [Rework Cost], [COPQ] )
